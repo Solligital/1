@@ -1575,6 +1575,14 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
 
   <div class="cookie-banner" id="cookieBanner">
     <span>Мы используем файлы cookie и Яндекс.Метрику для анализа работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</span>
+    <button type="button" class="btn-primary cookie-banner-btn" onclick="this.parentElement.style.display='none'; localStorage.setItem('cookieAccepted', '1');">Понятно</button>
+  </div>
+  <script>
+    if (localStorage.getItem('cookieAccepted') === '1') {
+      document.getElementById('cookieBanner').style.display = 'none';
+    }
+  </script>
+    <span>Мы используем файлы cookie и Яндекс.Метрику для анализа работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</span>
     <button type="button" class="btn-primary cookie-banner-btn" id="cookieAcceptBtn">Понятно</button>
   </div>
 </body>
