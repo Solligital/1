@@ -1562,11 +1562,15 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
 
     recalculateAll();
     const cookieBanner = document.getElementById('cookieBanner');
-    if (localStorage.getItem('cookieAccepted')) cookieBanner.classList.add('hidden');
-    document.getElementById('cookieAcceptBtn').addEventListener('click', () => {
-      localStorage.setItem('cookieAccepted', '1');
-      cookieBanner.classList.add('hidden');
-    });
+    if (cookieBanner) {
+      if (localStorage.getItem('cookieAccepted') === '1') {
+        cookieBanner.style.display = 'none';
+      }
+      document.getElementById('cookieAcceptBtn').addEventListener('click', () => {
+        localStorage.setItem('cookieAccepted', '1');
+        cookieBanner.style.display = 'none';
+      });
+    }
   </script>
 
   <div class="cookie-banner" id="cookieBanner">
