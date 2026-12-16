@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLLIGITAL — Разработка сайтов под ключ</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-card: #eceef2;
+      --bg-card-hover: #e4e7ed;
+      --text-main: #141518;
+      --text-muted: #5c606a;
+      --accent-blue: #2688eb;
+      --accent-blue-soft: rgba(38, 136, 235, 0.12);
+      --accent-green: #16a34a;
+      --accent-green-soft: rgba(22, 163, 74, 0.12);
+      --btn-dark: #18191c;
+      --btn-dark-text: #ffffff;
+      --border-subtle: rgba(0, 0, 0, 0.06);
+      --shadow-soft: 0 12px 32px rgba(20, 21, 24, 0.05);
+      --shadow-hover: 0 16px 40px rgba(20, 21, 24, 0.09);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0e0f12;
+      --bg-surface: #16181d;
+      --bg-card: #1f2229;
+      --bg-card-hover: #262a33;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-blue: #4da3ff;
+      --accent-blue-soft: rgba(77, 163, 255, 0.15);
+      --accent-green: #22c55e;
+      --accent-green-soft: rgba(34, 197, 94, 0.15);
+      --btn-dark: #f3f4f6;
+      --btn-dark-text: #111215;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 108px 24px 36px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .sticky-header-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 1120px;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-pill);
+      padding: 14px 28px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .hero-wrapper, .prices-wrapper, .portfolio-wrapper, .contacts-wrapper {
+      width: 100%;
+      max-width: 1120px;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      padding: 44px 48px 52px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      scroll-margin-top: 96px;
+      transition: var(--transition);
+    }
+    .prices-wrapper { padding-bottom: 48px; }
+    .contacts-wrapper { padding-bottom: 36px; }
+
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; z-index: 20; }
+    .header-left { display: flex; align-items: center; gap: 44px; }
+    .logo { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--text-main); text-decoration: none; }
+    .logo-mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-blue), #6366f1); color: #fff; font-size: 14px; font-weight: 700; }
+ .logo-svg { height: 34px; width: auto; display: block; color: var(--text-main); transition: var(--transition); }
+
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a { text-decoration: none; color: var(--text-muted); font-size: 15px; font-weight: 500; position: relative; transition: color 0.25s ease; }
+    .nav a::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; border-radius: 2px; background-color: var(--accent-blue); transition: width 0.25s ease; }
+    .nav a:hover { color: var(--text-main); }
+    .nav a:hover::after { width: 100%; }
+
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    .cart-wrapper { position: relative; }
+    .cart-btn { display: inline-flex; align-items: center; gap: 8px; background-color: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-subtle); padding: 10px 20px; border-radius: var(--radius-pill); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: var(--transition); }
+    .cart-btn:hover { background-color: var(--bg-card-hover); transform: translateY(-2px); }
+    .cart-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background-color: var(--accent-blue); color: #fff; font-size: 12px; font-weight: 600; }
+
+    .cart-dropdown { position: absolute; top: calc(100% + 14px); right: 0; width: 340px; background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-hover); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: var(--transition); z-index: 30; }
+    .cart-wrapper.active .cart-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .cart-dropdown-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--text-muted); }
+    .cart-empty-text { font-size: 13.5px; line-height: 1.5; color: var(--text-muted); margin-bottom: 14px; }
+    .cart-dropdown-btn { width: 100%; padding: 10px 16px; font-size: 13.5px; }
+
+    .cart-items-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; max-height: 320px; overflow-y: auto; }
+    .cart-group { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+    .cart-group:last-child { border-bottom: none; padding-bottom: 0; }
+    .cart-item-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .cart-item-row.sub-item { padding-left: 14px; }
+    .cart-item-left { display: flex; align-items: center; gap: 8px; }
+    .cart-dot { width: 10px; height: 10px; border-radius: 50%; background-color: var(--accent-green); flex-shrink: 0; }
+    .cart-item-name { font-size: 15px; font-weight: 600; color: var(--text-main); }
+    .cart-item-row.sub-item .cart-item-name { font-size: 13.5px; font-weight: 500; }
+    .cart-item-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .cart-item-price { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
+    .cart-remove-btn { width: 22px; height: 22px; border-radius: 50%; border: none; background-color: var(--bg-card); color: var(--text-muted); font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: var(--transition); }
+    .cart-remove-btn:hover { background-color: #ef4444; color: #ffffff; }
+    .cart-total-bar { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; margin-bottom: 12px; border-top: 1px solid var(--border-subtle); font-size: 15px; font-weight: 700; }
+    .cart-total-bar span:last-child { color: var(--accent-blue); }
+
+    .theme-toggle { width: 48px; height: 28px; border-radius: var(--radius-pill); background-color: var(--btn-dark); border: none; padding: 3px; cursor: pointer; display: flex; align-items: center; transition: var(--transition); }
+    .theme-thumb { width: 22px; height: 22px; border-radius: 50%; background-color: var(--bg-surface); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    [data-theme="dark"] .theme-thumb { transform: translateX(20px); }.hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 36px; align-items: center; }
+    .hero-content { padding-right: 16px; animation: fadeUp 0.7s ease 0.1s both; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-pill); background-color: var(--accent-blue-soft); color: var(--accent-blue); font-size: 13px; font-weight: 600; margin-bottom: 24px; }
+    .hero-tag-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--accent-blue); animation: pulse 2s infinite; }
+    .hero-title { font-size: clamp(32px, 4.2vw, 50px); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 22px; }
+    .hero-title span { color: var(--accent-blue); }
+    .hero-subtitle { font-size: 17px; line-height: 1.55; color: var(--text-muted); max-width: 490px; }
+
+    .hero-cards { display: flex; flex-direction: column; gap: 16px; }
+    .card { background-color: var(--bg-card); border-radius: var(--radius-lg); padding: 22px 24px; border: 1px solid var(--border-subtle); transition: var(--transition); }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); background-color: var(--bg-card-hover); }
+    .social-card { display: flex; flex-direction: column; gap: 14px; animation: fadeUp 0.7s ease 0.2s both; }
+    .social-label { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+    .social-links-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .social-link { display: inline-flex; align-items: center; justify-content: center; padding: 10px; border-radius: 14px; background-color: var(--bg-surface); color: var(--accent-blue); font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); transition: var(--transition); }
+    .social-link:hover { background-color: var(--accent-blue); color: #ffffff; transform: scale(1.04); }
+
+    .calc-card { position: relative; animation: fadeUp 0.7s ease 0.3s both; }
+    .calc-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .calc-card p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-bottom: 20px; }
+    .calc-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+
+    .btn-primary { background-color: var(--btn-dark); color: var(--btn-dark-text); border: none; padding: 11px 24px; border-radius: var(--radius-pill); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(38, 136, 235, 0.25); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .help-wrapper { position: relative; flex-shrink: 0; }
+    .btn-help { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-subtle); background-color: var(--bg-surface); color: var(--text-muted); font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: var(--transition); }
+    .btn-help.btn-help-sm { width: 26px; height: 26px; font-size: 12px; background-color: var(--bg-card); }
+    .btn-help:hover { color: var(--accent-blue); border-color: var(--accent-blue); transform: rotate(12deg); }
+    .tooltip { position: absolute; bottom: calc(100% + 12px); right: 0; width: 245px; background-color: var(--btn-dark); color: var(--btn-dark-text); font-size: 12.5px; line-height: 1.45; padding: 12px 14px; border-radius: 14px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: var(--transition); pointer-events: none; z-index: 25; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18); }
+    .help-wrapper:hover .tooltip, .help-wrapper.active .tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 32px; animation: fadeUp 0.6s ease both; }
+    .section-title-group { display: flex; flex-direction: column; gap: 8px; }
+    .section-tag { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 6px 14px; border-radius: var(--radius-pill); background-color: var(--accent-blue-soft); color: var(--accent-blue); font-size: 13px; font-weight: 600; }
+    .section-title { font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; letter-spacing: -0.03em; }
+    .total-summary-box { display: flex; align-items: center; gap: 10px; background-color: var(--bg-card); padding: 10px 18px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); }
+    .total-summary-label { font-size: 13.5px; color: var(--text-muted); }
+    .total-summary-value { font-size: 16px; font-weight: 700; color: var(--accent-blue); }
+
+    .tariffs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
+    .tariff-card { background-color: var(--bg-card); border-radius: var(--radius-lg); padding: 28px; border: 1.5px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; transition: var(--transition); animation: fadeUp 0.7s ease both; }
+    .tariff-card > div:first-child { display: flex; flex-direction: column; }
+    .tariff-card:nth-child(2) { animation-delay: 0.1s; }
+    .tariff-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); background-color: var(--bg-card-hover); }
+    .tariff-card.selected { border-color: var(--accent-blue); box-shadow: 0 12px 30px var(--accent-blue-soft); }
+
+    .tariff-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .tariff-left-controls { display: flex; align-items: center; gap: 12px; }
+    .select-tariff-btn { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--border-subtle); background-color: var(--bg-surface); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; font-weight: 700; transition: var(--transition); }
+    .select-tariff-btn:hover { border-color: var(--accent-green); color: var(--accent-green); transform: scale(1.06); }
+    .tariff-card.selected .select-tariff-btn { background-color: var(--accent-green); border-color: var(--accent-green); color: #ffffff; }
+    .tariff-name { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-transform: lowercase; }
+    .tariff-right-controls { display: flex; align-items: center; gap: 8px; }
+    .price-pill { background-color: var(--bg-surface); color: var(--text-main); padding: 8px 16px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 700; border: 1px solid var(--border-subtle); transition: var(--transition); }
+    .tariff-card.selected .price-pill { background-color: var(--accent-blue); color: #ffffff; border-color: var(--accent-blue); }
+    .tariff-desc { font-size: 14.5px; line-height: 1.55; color: var(--text-muted); margin-bottom: 18px; min-height: 68px; }
+
+    .included-box { background-color: var(--bg-surface); border-radius: var(--radius-md); padding: 16px 18px; border: 1px solid var(--border-subtle); margin-bottom: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .included-header { margin-bottom: 12px; }
+    .included-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+    .included-note { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+    .included-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .included-item { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+    .included-check { color: var(--accent-green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .included-item strong { color: var(--text-main); font-weight: 600; }
+
+    .base-toggles-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-subtle); }
+    .base-toggle-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background-color: var(--bg-card); border: 1px solid var(--border-subtle); transition: var(--transition); }
+    .base-toggle-row.is-disabled { opacity: 0.58; }
+    .base-toggle-label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; user-select: none; font-size: 13px; line-height: 1.45; color: var(--text-muted); flex: 1; }
+    .base-toggle-label input { display: none; }
+    .base-custom-check { width: 19px; height: 19px; border-radius: 6px; border: 1.5px solid var(--text-muted); background-color: var(--bg-surface); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: transparent; flex-shrink: 0; margin-top: 1px; transition: var(--transition); }
+    .base-toggle-label input:checked + .base-custom-check { background-color: var(--accent-green); border-color: var(--accent-green); color: #ffffff; }
+    .base-toggle-text strong { color: var(--text-main); font-weight: 600; }
+
+    .addons-collapsible { display: none; }
+    .tariff-card.selected .addons-collapsible { display: block; animation: fadeUp 0.35s ease both; }
+    .options-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .options-subtitle { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .reset-addons-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border-subtle); background-color: var(--bg-surface); color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: var(--transition); }.reset-addons-btn:hover { background-color: #ef4444; border-color: #ef4444; color: #ffffff; transform: rotate(90deg); }
+.options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+.option-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background-color: var(--bg-surface); padding: 13px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer; user-select: none; transition: var(--transition); }
+.option-item:hover { transform: translateX(3px); border-color: var(--accent-blue); }
+.option-item input { display: none; }
+.option-label-group { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.45; color: var(--text-muted); }
+.option-label-group strong { color: var(--text-main); font-weight: 600; }
+.custom-check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--text-muted); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; flex-shrink: 0; margin-top: 1px; transition: var(--transition); }
+.option-item input:checked + .option-label-group .custom-check { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #ffffff; }
+.option-price { font-size: 13px; font-weight: 700; color: var(--accent-blue); white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+.tariff-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+.tariff-total-label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+.card-total-text { font-size: 16px; font-weight: 700; color: var(--text-main); }
+.head-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.filter-group { display: inline-flex; align-items: center; gap: 6px; background-color: var(--bg-card); padding: 5px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); }
+.filter-btn { background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-pill); cursor: pointer; transition: var(--transition); }
+.filter-btn:hover { color: var(--text-main); }
+.filter-btn.active { background-color: var(--btn-dark); color: var(--btn-dark-text); }
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.project-card { background-color: var(--bg-card); border-radius: var(--radius-lg); padding: 22px; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: var(--transition); cursor: pointer; }
+.project-card.hidden { display: none; }
+.project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); background-color: var(--bg-card-hover); border-color: var(--accent-blue); }
+.project-preview { position: relative; height: 190px; border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border: 1px solid var(--border-subtle); }
+.preview-blue { background: linear-gradient(135deg, rgba(38, 136, 235, 0.16), rgba(99, 102, 241, 0.18)); }
+.preview-green { background: linear-gradient(135deg, rgba(22, 163, 74, 0.15), rgba(16, 185, 129, 0.18)); }
+.preview-purple { background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(38, 136, 235, 0.16)); }
+.preview-amber { background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(239, 68, 68, 0.14)); }
+.preview-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.window-dots { display: inline-flex; align-items: center; gap: 5px; }
+.window-dots span { width: 8px; height: 8px; border-radius: 50%; background-color: var(--text-muted); opacity: 0.45; }
+.project-type-badge { background-color: var(--bg-surface); color: var(--text-main); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); }
+.mockup-card { background-color: var(--bg-surface); border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border-subtle); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05); }
+.mockup-title { font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+.mockup-sub { font-size: 12px; color: var(--text-muted); }
+.project-body { display: flex; flex-direction: column; gap: 10px; }
+.project-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.project-desc { font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.tech-tag { font-size: 12px; font-weight: 500; color: var(--text-muted); background-color: var(--bg-surface); padding: 4px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); }
+.project-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
+.result-badge { display: inline-flex; align-items: center; gap: 6px; background-color: var(--accent-green-soft); color: var(--accent-green); font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill); }
+.btn-details { background-color: var(--btn-dark); color: var(--btn-dark-text); border: none; padding: 9px 18px; border-radius: var(--radius-pill); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+.btn-details:hover { opacity: 0.9; transform: translateY(-1px); }
+.modal-overlay { position: fixed; inset: 0; background-color: rgba(10, 12, 16, 0.65); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; transition: var(--transition); z-index: 200; }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal-box { width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; background-color: var(--bg-surface); border-radius: var(--radius-xl); padding: 30px; border: 1px solid var(--border-subtle); box-shadow: var(--shadow-hover); transform: translateY(16px) scale(0.98); transition: var(--transition); }
+.modal-box.is-design-showcase { max-width: 860px; padding: 24px 28px 28px; }
+.modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+.modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.modal-top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.modal-url-pill { background-color: var(--bg-card); color: var(--text-muted); font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); }
+.modal-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-subtle); background-color: var(--bg-card); color: var(--text-muted); font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
+.modal-close:hover { background-color: #ef4444; color: #ffffff; border-color: #ef4444; }
+.modal-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+.modal-text { font-size: 14.5px; line-height: 1.55; color: var(--text-muted); margin-bottom: 18px; }
+.modal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; background-color: var(--bg-card); padding: 16px 18px; border-radius: var(--radius-md); margin-bottom: 22px; }
+.modal-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--text-main); }
+.modal-list li span:first-child { color: var(--accent-green); font-weight: 700; }
+.modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.modal-price { font-size: 15px; font-weight: 700; color: var(--accent-blue); }
+.design-showcase-container { pointer-events: none; user-select: none; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-subtle); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12); }
+.ld-auto { background: radial-gradient(circle at 85% 15%, #1e293b 0%, #090b10 65%); color: #f8fafc; padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 24px; }
+.ld-auto-nav { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.ld-auto-logo { font-size: 16px; font-weight: 800; letter-spacing: 0.06em; color: #ffffff; }
+.ld-auto-logo span { color: #38bdf8; }
+.ld-auto-menu { display: flex; gap: 18px; font-size: 12px; color: #94a3b8; }
+.ld-auto-call { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 6px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+.ld-auto-hero { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 22px; align-items: center; }
+.ld-auto-badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+.ld-auto-h1 { font-size: 27px; font-weight: 800; line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.02em; }
+.ld-auto-p { font-size: 13px; line-height: 1.5; color: #94a3b8; margin-bottom: 18px; }
+.ld-auto-btns { display: flex; gap: 10px; align-items: center; }
+.ld-auto-btn-main { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #ffffff; font-size: 12.5px; font-weight: 700; padding: 10px 18px; border-radius: 12px; }
+.ld-auto-btn-sec { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; font-size: 12px; font-weight: 600; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.ld-auto-calc-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.ld-auto-calc-title { font-size: 13.5px; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+.ld-auto-option { display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.75); padding: 9px 12px; border-radius: 10px; font-size: 12px; color: #cbd5e1; border: 1px solid rgba(56, 189, 248, 0.25); }
+.ld-auto-option span:last-child { color: #38bdf8; font-weight: 700; }
+.ld-auto-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ld-auto-service { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 14px; }
+.ld-auto-service-t { font-size: 13px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+.ld-auto-service-s { font-size: 11.5px; color: #94a3b8; margin-bottom: 8px; }
+.ld-auto-service-p { font-size: 12.5px; font-weight: 700; color: #38bdf8; }
+.ld-remont { background: #faf8f5; color: #1c1917; padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 22px; }
+.ld-remont-nav { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #e7e5e4; }
+.ld-remont-logo { font-size: 16px; font-weight: 800; color: #1c1917; display: flex; align-items: center; gap: 6px; }
+.ld-remont-dot { width: 10px; height: 10px; border-radius: 3px; background: #ea580c; }
+.ld-remont-menu { display: flex; gap: 16px; font-size: 12px; color: #57534e; }
+.ld-remont-phone { font-size: 12px; font-weight: 700; color: #ea580c; background: #ffedd5; padding: 6px 12px; border-radius: 999px; }
+.ld-remont-hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center; background: #ffffff; padding: 22px; border-radius: 20px; border: 1px solid #e7e5e4; }
+.ld-remont-tag { display: inline-block; background: #ffedd5; color: #c2410c; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+.ld-remont-h1 { font-size: 25px; font-weight: 800; line-height: 1.16; margin-bottom: 10px; color: #1c1917; }
+.ld-remont-p { font-size: 12.5px; line-height: 1.5; color: #57534e; margin-bottom: 16px; }
+.ld-remont-cta { display: inline-block; background: #ea580c; color: #ffffff; font-size: 12.5px; font-weight: 700; padding: 10px 18px; border-radius: 12px; }
+.ld-remont-smeta { background: #f5f5f4; border-radius: 16px; padding: 16px; border: 1px solid #e7e5e4; display: flex; flex-direction: column; gap: 9px; }
+.ld-remont-smeta-title { font-size: 13px; font-weight: 700; color: #1c1917; }
+.ld-remont-field { background: #ffffff; border: 1px solid #d6d3d1; border-radius: 9px; padding: 8px 11px; font-size: 11.5px; color: #44403c; display: flex; justify-content: space-between; }
+.ld-remont-field strong { color: #ea580c; }
+.ld-remont-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ld-remont-step { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 14px; padding: 14px; }
+.ld-remont-step-num { font-size: 11px; font-weight: 800; color: #ea580c; margin-bottom: 4px; }
+.ld-remont-step-t { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+.ld-remont-step-s { font-size: 11.5px; color: #57534e; }
+.contacts-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: stretch; }
+.info-column { display: flex; flex-direction: column; gap: 16px; }
+.card-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+.card-text { font-size: 14px; line-height: 1.55; color: var(--text-muted); margin-bottom: 18px; }
+.messengers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.messenger-btn { display: flex; align-items: center; justify-content: center; padding: 16px 10px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-subtle); text-decoration: none; transition: var(--transition); }
+.messenger-btn strong { font-size: 15px; font-weight: 700; color: var(--accent-blue); }
+.messenger-btn:hover { background-color: var(--accent-blue); border-color: var(--accent-blue); transform: translateY(-2px); }
+.messenger-btn:hover strong { color: #ffffff; }
+.terms-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.terms-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.45; color: var(--text-muted); }
+.terms-check { width: 20px; height: 20px; border-radius: 50%; background-color: var(--accent-green-soft); color: var(--accent-green); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.terms-list strong { color: var(--text-main); font-weight: 600; }
+.form-card { background-color: var(--bg-card); border-radius: var(--radius-lg); padding: 28px; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; }
+.form-fields { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.order-row-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.input-control { width: 100%; background-color: var(--bg-surface); color: var(--text-main); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); padding: 13px 16px; font-family: inherit; font-size: 14px; outline: none; transition: var(--transition); }
+.input-control::placeholder { color: var(--text-muted); opacity: 0.7; }
+.input-control:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 4px var(--accent-blue-soft); }
+textarea.input-control { min-height: 88px; resize: vertical; }
+.order-cart-box { background-color: var(--bg-surface); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+.order-empty-note { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; }
+.order-cart-list { display: flex; flex-direction: column; gap: 8px; }
+.order-cart-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 8px 12px; background-color: var(--bg-card); border-radius: 10px; }
+.order-cart-item.is-addon { margin-left: 12px; font-size: 13px; color: var(--text-muted); }
+.order-cart-left { display: flex; align-items: center; gap: 8px; }
+.order-cart-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-green); flex-shrink: 0; }
+.order-total-row { display: none; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+.order-total-row.visible { display: flex; }
+.btn-purple-submit { width: 100%; background-color: #7c5dfa; color: #ffffff; border: none; padding: 14px 24px; border-radius: var(--radius-pill); font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+.btn-purple-submit:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(124, 93, 250, 0.3); }
+.success-state { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 20px; gap: 14px; }
+.success-state.active { display: flex; }
+.success-icon { width: 56px; height: 56px; border-radius: 50%; background-color: var(--accent-green-soft); color: var(--accent-green); font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.success-title { font-size: 22px; font-weight: 700; }
+.success-desc { font-size: 14px; line-height: 1.5; color: var(--text-muted); max-width: 340px; }
+.footer-legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.footer-copy { font-size: 13px; font-weight: 600; color: var(--text-main); }
+.footer-disclaimer { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); opacity: 0.85; }
+.policy-link { color: var(--accent-blue); text-decoration: underline; cursor: pointer; background: none; border: none; font: inherit; padding: 0; }
+.policy-content { display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+.policy-content h4 { font-size: 15px; font-weight: 700; color: var(--text-main); margin-top: 4px; }
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+0%, 100% { transform: scale(1); opacity: 1; }
+50% { transform: scale(1.45); opacity: 0.55; }
+}
+@media (max-width: 860px) {
+body { padding: 96px 16px 28px; }
+.sticky-header-bar { top: 12px; width: calc(100% - 32px); padding: 12px 18px; }
+.hero-wrapper, .prices-wrapper, .portfolio-wrapper, .contacts-wrapper { padding: 28px 22px 32px; }
+.header-left { gap: 20px; }
+.nav { display: none; }
+.hero-grid, .tariffs-grid, .portfolio-grid, .contacts-grid, .order-row-2col, .ld-auto-hero, .ld-remont-hero, .ld-auto-grid, .ld-remont-steps { grid-template-columns: 1fr; gap: 24px; }
+.hero-content { padding-right: 0; }
+.section-head { flex-direction: column; align-items: flex-start; }
+.tariff-desc { min-height: auto; }
+.cart-dropdown { width: 300px; right: -54px; }
+.ld-auto-menu, .ld-remont-menu { display: none; }
+}  </style>
+</head>
+<body>
+
+  <div class="sticky-header-bar">
+    <header class="header">
+      <div class="header-left">
+       <a href="#" class="logo">SOLLIGITAL</a>
+        <nav class="nav">
+          <a href="#prices">цены</a>
+          <a href="#portfolio">портфолио</a>
+          <a href="#contacts">контакты</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="cart-wrapper" id="cartWrapper">
+          <button class="cart-btn" id="cartBtn" type="button">
+            <span>корзина</span>
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+          <div class="cart-dropdown" id="cartDropdown">
+            <div class="cart-dropdown-title">Ваша корзина</div>
+            <div id="cartContent">
+              <p class="cart-empty-text">В корзине пока пусто. Соберите корзину в пару кликов, выбрав нужные услуги.</p>
+              <button class="btn-primary cart-dropdown-btn" id="cartCollectBtn" type="button">собрать в пару кликов</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+          <span class="theme-thumb"></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <section class="hero-wrapper">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          <span>Студия веб-разработки</span>
+        </div>
+        <h1 class="hero-title">
+          Создаем сайты,<br>
+          <span>которые приводят</span><br>
+          клиентов
+        </h1>
+        <p class="hero-subtitle">
+          Разработка под ключ. Дизайн, верстка, настройка заявок. Работаем по схеме 50/50 с гарантией 14 дней.
+        </p>
+      </div>
+
+      <div class="hero-cards">
+        <div class="card social-card">
+          <span class="social-label">Наши соц сети</span>
+          <div class="social-links-row">
+            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="social-link">MAX</a>
+            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="social-link">VK</a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-link">Telegram</a>
+          </div>
+        </div>
+
+        <div class="card calc-card">
+          <h3>Собери корзину</h3>
+          <p>
+            Рассчитайте свой проект за 1 минуту. Выберите нужные услуги, и мы сразу покажем итоговую стоимость. Без скрытых платежей и звонков.
+          </p>
+          <div class="calc-actions">
+            <button class="btn-primary" id="collectBtn" type="button">собрать</button>
+            <div class="help-wrapper" id="helpWrapper">
+              <button class="btn-help" id="helpBtn" type="button" aria-label="Подсказка">?</button>
+              <div class="tooltip">
+                Отметьте нужные пункты в тарифах ниже — итоговая сумма автоматически сохранится в вашей корзине.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prices-wrapper" id="prices">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-tag">Калькулятор стоимости</div>
+        <h2 class="section-title">Выберите формат сайта</h2>
+      </div>
+
+      <div class="total-summary-box">
+        <span class="total-summary-label">В корзине:</span>
+        <span class="total-summary-value" id="globalTotal">0 ₽</span>
+      </div>
+    </div>
+
+    <div class="tariffs-grid">
+      <div class="tariff-card" data-id="landing" data-name="лендинг" data-base="10000">
+        <div>
+          <div class="tariff-top">
+            <div class="tariff-left-controls">
+              <button class="select-tariff-btn" type="button" aria-label="Выбрать лендинг">✓</button>
+              <h3 class="tariff-name">лендинг</h3>
+            </div>
+            <div class="tariff-right-controls">
+              <span class="price-pill">10 000 ₽</span>
+              <div class="help-wrapper">
+                <button class="btn-help" type="button" aria-label="Подсказка">?</button>
+                <div class="tooltip">
+                  Одностраничный сайт — база 10 000 ₽. Нажмите на галочку слева, чтобы выбрать тариф и открыть дополнительные модули.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="tariff-desc">
+            Одна длинная страница, которая продает одну услугу/товар или собирает заявки. Клиент листает вниз и сразу видит всё.
+          </p>
+
+          <div class="included-box">
+            <div>
+              <div class="included-header">
+                <div class="included-title">Базовые элементы (входят в стоимость):</div>
+                <div class="included-note">Нижние пункты уже включены в цену — при желании их можно снять, но для готового сайта лучше оставить.</div>
+              </div>
+
+              <ul class="included-list">
+                <li class="included-item">
+                  <span class="included-check">✓</span>
+                  <span><strong>Продающая структура</strong> — продумываем порядок блоков, чтобы человек захотел оставить заявку.</span>
+                </li>
+                <li class="included-item">
+                  <span class="included-check">✓</span>
+                  <span><strong>Верстка (адаптив)</strong> — переносим дизайн в рабочий код, сайт идеально открывается на ПК, планшете и телефоне.</span>
+                </li>
+                <li class="included-item">
+                  <span class="included-check">✓</span>
+                  <span><strong>Гарантия 14 дней</strong> — если после сдачи сломается кнопка или форма по нашей вине, чиним бесплатно.</span>
+                </li>
+                <li class="included-item">
+                  <span class="included-check">✓</span>
+                  <span><strong>Помощь с настройкой сайта</strong> — подскажем, как поставить сайт на хостинг и домен.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="base-toggles-list">
+              <div class="base-toggle-row">
+                <label class="base-toggle-label">
+                  <input type="checkbox" class="base-item-checkbox" data-name="уникальный дизайн (в базе)" checked>
+                  <span class="base-custom-check">✓</span>
+                  <span class="base-toggle-text"><strong>Уникальный дизайн</strong> — рисуем макет под ваш бренд и цвета, без шаблонов.</span>
+                </label>
+                <div class="help-wrapper">
+                  <button class="btn-help btn-help-sm" type="button" aria-label="Подсказка про дизайн">?</button>
+                  <div class="tooltip">
+                    Если у вас уже есть готовый макет (например, в Figma), снимите галочку — мы просто сверстаем сайт по вашему дизайну.
+                  </div>
+                </div>
+              </div>
+
+              <div class="base-toggle-row">
+                <label class="base-toggle-label">
+                  <input type="checkbox" class="base-item-checkbox" data-name="формы заявок в Telegram и на почту (в базе)" checked>
+                  <span class="base-custom-check">✓</span>
+                  <span class="base-toggle-text"><strong>Формы заявок в Telegram и на почту</strong> — клиент вводит имя и телефон на сайте, а уведомление мгновенно приходит вам в мессенджер.</span>
+                </label>
+                <div class="help-wrapper">
+                  <button class="btn-help btn-help-sm" type="button" aria-label="Подсказка про формы заявок">?</button>
+                  <div class="tooltip">
+                    Если вам не нужен прием заявок с сайта (например, нужен просто информационный сайт-визитка), этот пункт можно отключить.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="addons-collapsible">
+            <div class="options-header">
+              <div class="options-subtitle">Дополнительные модули:</div>
+              <button class="reset-addons-btn" type="button" title="Сбросить выбранные модули">✕</button>
+            </div>
+            <div class="options-list">
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Помощь с доменом и хостингом" data-price="1000" data-from="1">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Помощь с доменом и хостингом</strong> — покупаем адрес сайта (например, vashsite.ru) и место, где он будет работать.</span>
+                </span>
+                <span class="option-price">От 1 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="SSL-сертификат" data-price="1000" data-from="1">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>SSL-сертификат (замочек в браузере)</strong> — защита данных, чтобы браузер не писал «Сайт небезопасен».</span>
+                </span>
+                <span class="option-price">От 1 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Наполнение контентом" data-price="1000">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Наполнение контентом</strong> — сами загружаем ваши фото, меню, прайс и отзывы на сайт.</span>
+                </span>
+                <span class="option-price">1 000 ₽</span>
+              </label>
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Заявки в Google Таблицы" data-price="500">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Заявки в Google Таблицы</strong> — дублирование заявок в таблицу (удобно, если нет CRM).</span>
+                </span>
+                <span class="option-price">500 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Интеграция с CRM" data-price="2000">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Интеграция с CRM</strong> — заявки автоматически падают в вашу базу клиентов, менеджер сразу видит сделку.</span>
+                </span>
+                <span class="option-price">2 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Настройка аналитики (Яндекс.Метрика)" data-price="1000">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Настройка аналитики (Яндекс.Метрика)</strong> — счетчик, который показывает: сколько человек зашло, откуда пришли и сколько нажали на кнопку.</span>
+                </span>
+                <span class="option-price">1 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Написание текстов с нуля" data-price="2000" data-from="1">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Написание текстов с нуля</strong> — пишем продающие тексты для сайта, если у вас нет готовых.</span>
+                </span>
+                <span class="option-price">От 2 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Базовое SEO" data-price="1000">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Базовое SEO</strong> — правильные заголовки, описание, скорость загрузки и карта сайта, чтобы Google и Яндекс начали находить вас в поиске.</span>
+                </span>
+                <span class="option-price">1 000 ₽</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="tariff-footer">
+          <span class="tariff-total-label">Итого за лендинг:</span>
+          <span class="card-total-text">0 ₽</span>
+        </div>
+      </div>
+      <div class="tariff-card" data-id="medium" data-name="средний сайт" data-base="15000">
+        <div>
+          <div class="tariff-top">
+            <div class="tariff-left-controls">
+              <button class="select-tariff-btn" type="button" aria-label="Выбрать средний сайт">✓</button>
+              <h3 class="tariff-name">средний сайт</h3>
+            </div>
+            <div class="tariff-right-controls">
+              <span class="price-pill">15 000 ₽</span>
+              <div class="help-wrapper">
+                <button class="btn-help" type="button" aria-label="Подсказка">?</button>
+                <div class="tooltip">
+                  Многостраничный сайт от 15 000 ₽. Нажмите на кнопку слева, чтобы выбрать тариф и открыть дополнительные модули.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="tariff-desc">
+            Многостраничный сайт (5–15 страниц) для солидного представления бизнеса. Подходит, если у вас несколько направлений, филиалов или большой ассортимент.
+          </p>
+
+          <div class="included-box">
+            <div>
+              <div class="included-header">
+                <div class="included-title">Базовые элементы (входят в стоимость):</div>
+                <div class="included-note">Нижние пункты уже включены в цену — при желании их можно снять, но для готового сайта лучше оставить.</div>
+              </div>
+
+              <ul class="included-list">
+                <li class="included-item">
+                  <span class="included-check">✓</span>
+                  <span><strong>Продающая структура</strong> — продумываем порядок блоков, чтобы человек захотел оставить заявку.</span>
+                </li>
+                <li class="included-item">
+                  <span class="included-check">✓</span>
+                  <span><strong>Верстка (адаптив)</strong> — переносим дизайн в рабочий код, сайт идеально открывается на ПК, планшете и телефоне.</span>
+                </li>
+                <li class="included-item">
+                  <span class="included-check">✓</span>
+                  <span><strong>Гарантия 14 дней</strong> — если после сдачи сломается кнопка или форма по нашей вине, чиним бесплатно.</span>
+                </li>
+                <li class="included-item">
+                  <span class="included-check">✓</span>
+                  <span><strong>Помощь с настройкой сайта</strong> — подскажем, как поставить сайт на хостинг и домен.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="base-toggles-list">
+              <div class="base-toggle-row">
+                <label class="base-toggle-label">
+                  <input type="checkbox" class="base-item-checkbox" data-name="уникальный дизайн (в базе)" checked>
+                  <span class="base-custom-check">✓</span>
+                  <span class="base-toggle-text"><strong>Уникальный дизайн</strong> — рисуем макет под ваш бренд и цвета, без шаблонов.</span>
+                </label>
+                <div class="help-wrapper">
+                  <button class="btn-help btn-help-sm" type="button" aria-label="Подсказка про дизайн">?</button>
+                  <div class="tooltip">
+                    Если у вас уже есть готовый макет (например, в Figma), снимите галочку — мы просто сверстаем сайт по вашему дизайну.
+                  </div>
+                </div>
+              </div>
+
+              <div class="base-toggle-row">
+                <label class="base-toggle-label">
+                  <input type="checkbox" class="base-item-checkbox" data-name="формы заявок в Telegram и на почту (в базе)" checked>
+                  <span class="base-custom-check">✓</span>
+                  <span class="base-toggle-text"><strong>Формы заявок в Telegram и на почту</strong> — клиент вводит имя и телефон на сайте, а уведомление мгновенно приходит вам в мессенджер.</span>
+                </label>
+                <div class="help-wrapper">
+                  <button class="btn-help btn-help-sm" type="button" aria-label="Подсказка про формы заявок">?</button>
+                  <div class="tooltip">
+                    Если вам не нужен прием заявок с сайта (например, нужен просто информационный сайт-визитка), этот пункт можно отключить.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="addons-collapsible">
+            <div class="options-header">
+              <div class="options-subtitle">Дополнительные модули:</div>
+              <button class="reset-addons-btn" type="button" title="Сбросить выбранные модули">✕</button>
+            </div>
+            <div class="options-list">
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Помощь с доменом и хостингом" data-price="1000" data-from="1">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Помощь с доменом и хостингом</strong> — подбираем и регистрируем адрес сайта (например, vashsite.ru) и надежный хостинг под многостраничный проект.</span>
+                </span>
+                <span class="option-price">От 1 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="SSL-сертификат" data-price="1000" data-from="1">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>SSL-сертификат (замочек в браузере)</strong> — защита данных на всех страницах, чтобы браузер не писал «Сайт небезопасен».</span>
+                </span>
+                <span class="option-price">От 1 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Наполнение контентом" data-price="2000" data-from="1">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Наполнение контентом</strong> — сами загружаем ваши фото, разделы каталога, прайс и отзывы на все страницы сайта.</span>
+                </span>
+                <span class="option-price">От 2 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Заявки в Google Таблицы" data-price="500">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Заявки в Google Таблицы</strong> — дублирование заявок со всех страниц сайта в единую таблицу (удобно, если нет CRM).</span>
+                </span>
+                <span class="option-price">500 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Интеграция с CRM" data-price="2000">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Интеграция с CRM</strong> — заявки со всех форм сайта автоматически падают в вашу базу клиентов, менеджер сразу видит сделку.</span>
+                </span>
+                <span class="option-price">2 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Настройка аналитики (Яндекс.Метрика)" data-price="1000">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Настройка аналитики (Яндекс.Метрика)</strong> — счетчик на все разделы сайта: показывает посещаемость, источники трафика и конверсию в заявки.</span>
+                </span>
+                <span class="option-price">1 000 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Написание текстов с нуля" data-price="3500" data-from="1">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Написание текстов с нуля</strong> — пишем продающие и информационные тексты для разделов и страниц вашего сайта.</span>
+                </span>
+                <span class="option-price">От 3 500 ₽</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" class="addon-checkbox" data-name="Базовое SEO" data-price="1500">
+                <span class="option-label-group">
+                  <span class="custom-check">✓</span>
+                  <span><strong>Базовое SEO</strong> — настройка заголовков и описаний для всех страниц, скорость загрузки и карта сайта для продвижения в Google и Яндекс.</span>
+                </span>
+                <span class="option-price">1 500 ₽</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="tariff-footer">
+          <span class="tariff-total-label">Итого за средний сайт:</span>
+          <span class="card-total-text">0 ₽</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 3-Й БЛОК: ПОРТФОЛИО -->
+  <section class="portfolio-wrapper" id="portfolio">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-tag">Наши работы</div>
+        <h2 class="section-title">Примеры готовых проектов</h2>
+      </div>
+
+      <div class="head-controls">
+        <div class="filter-group">
+          <button class="filter-btn active" type="button" data-filter="all">все работы</button>
+          <button class="filter-btn" type="button" data-filter="landing">лендинги</button>
+          <button class="filter-btn" type="button" data-filter="medium">средние сайты</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-grid">
+      <article class="project-card"
+        data-category="landing"
+        data-design="landing-auto"
+        data-url="autoshine-detailing.ru"
+        data-type="лендинг"
+        data-title="Студия детейлинга AutoShine"
+        data-desc="Одностраничный сайт с калькулятором услуг и быстрой записью через мессенджер."
+        data-features=""
+        data-price="12 000 ₽">
+        <div>
+          <div class="project-preview preview-blue">
+            <div class="preview-top-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="project-type-badge">лендинг</span>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-title">Детейлинг и защита кузова</div>
+              <div class="mockup-sub">Расчет цены за 30 сек • Запись онлайн</div>
+            </div>
+          </div>
+
+          <div class="project-body" style="margin-top: 16px;">
+            <h3 class="project-title">Студия детейлинга AutoShine</h3>
+            <p class="project-desc">Одностраничный сайт с калькулятором услуг и быстрой записью через мессенджер.</p>
+            <div class="project-tags">
+              <span class="tech-tag">уникальный дизайн</span>
+              <span class="tech-tag">заявки в Telegram</span>
+              <span class="tech-tag">Яндекс.Метрика</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <span class="result-badge">+42 заявки в 1-й месяц</span>
+          <button class="btn-details" type="button">смотреть дизайн</button>
+        </div>
+      </article>
+
+      <article class="project-card"
+        data-category="medium"
+        data-type="средний сайт"
+        data-title="Мебельная фабрика LoftWood"
+        data-desc="Создали многостраничный сайт на 8 страниц с каталогом выполненных работ, страницами категорий мебели, формой вызова замерщика и интеграцией с CRM."
+        data-features="8 адаптивных страниц с каталогом|Интеграция всех форм заявок с CRM|Базовая SEO-оптимизация разделов|Наполнение каталога и галереи работ"
+        data-price="21 000 ₽">
+        <div>
+          <div class="project-preview preview-green">
+            <div class="preview-top-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="project-type-badge">средний сайт</span>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-title">Мебель из массива на заказ</div>
+              <div class="mockup-sub">8 разделов • Каталог • Вызов замерщика</div>
+            </div>
+          </div>
+
+          <div class="project-body" style="margin-top: 16px;">
+            <h3 class="project-title">Мебельная фабрика LoftWood</h3>
+            <p class="project-desc">Сайт на 8 страниц с каталогом проектов, калькулятором замера и передачей лидов в CRM.</p>
+            <div class="project-tags">
+              <span class="tech-tag">8 страниц</span>
+              <span class="tech-tag">интеграция CRM</span>
+              <span class="tech-tag">базовое SEO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <span class="result-badge">конверсия 6.8%</span>
+          <button class="btn-details" type="button">подробнее</button>
+        </div>
+      </article>
+
+      <article class="project-card"
+        data-category="landing"
+        data-design="landing-remont"
+        data-url="masterdom-remont.ru"
+        data-type="лендинг"
+        data-title="Ремонт квартир «МастерДом»"
+        data-desc="Продающий лендинг с галереей выполненных объектов и формой экспресс-расчета сметы."
+        data-features=""
+        data-price="14 000 ₽">
+        <div>
+          <div class="project-preview preview-amber">
+            <div class="preview-top-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="project-type-badge">лендинг</span>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-title">Ремонт квартир под ключ</div>
+              <div class="mockup-sub">Точная смета за 1 минуту • Гарантия</div>
+            </div>
+          </div>
+
+          <div class="project-body" style="margin-top: 16px;">
+            <h3 class="project-title">Ремонт квартир «МастерДом»</h3>
+            <p class="project-desc">Продающий лендинг с галереей выполненных объектов и формой экспресс-расчета сметы.</p>
+            <div class="project-tags">
+              <span class="tech-tag">написание текстов</span>
+              <span class="tech-tag">домен + SSL</span>
+              <span class="tech-tag">адаптив</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <span class="result-badge">окупился за 1 заказ</span>
+          <button class="btn-details" type="button">смотреть дизайн</button>
+        </div>
+      </article>
+
+      <article class="project-card"
+        data-category="medium"
+        data-type="средний сайт"
+        data-title="Стоматология «ДентаПлюс»"
+        data-desc="Разработали сайт клиники на 11 страниц с отдельными страницами услуг, карточками врачей, прайс-листом, дублированием заявок в Google Таблицы и базовым SEO."
+        data-features="11 страниц (услуги, врачи, цены, контакты)|Дублирование заявок в Google Таблицы|Базовое SEO и Яндекс.Метрика|Загрузка прайса и фото специалистов"
+        data-price="19 500 ₽">
+        <div>
+          <div class="project-preview preview-purple">
+            <div class="preview-top-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="project-type-badge">средний сайт</span>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-title">Центр современной стоматологии</div>
+              <div class="mockup-sub">11 страниц • Прайс • Запись к врачу</div>
+            </div>
+          </div>
+
+          <div class="project-body" style="margin-top: 16px;">
+            <h3 class="project-title">Стоматология «ДентаПлюс»</h3>
+            <p class="project-desc">Сайт клиники на 11 страниц с расписанием специалистов, прайсом и формой записи на прием.</p>
+            <div class="project-tags">
+              <span class="tech-tag">11 страниц</span>
+              <span class="tech-tag">Google Таблицы</span>
+              <span class="tech-tag">SEO + Метрика</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <span class="result-badge">+65 записей за месяц</span>
+          <button class="btn-details" type="button">подробнее</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Модальное окно портфолио -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-top">
+        <div class="modal-top-left">
+          <span class="project-type-badge" id="modalType">лендинг</span>
+          <span class="modal-url-pill" id="modalUrl" style="display: none;">site.ru</span>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div id="modalBodyContent"></div>
+
+      <div class="modal-actions">
+        <span class="modal-price" id="modalPrice">Стоимость: 10 000 ₽</span>
+        <button class="btn-details" id="modalOrderBtn" type="button">хочу такой же</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Й БЛОК: КОНТАКТЫ И ЗАЯВКА -->
+  <section class="contacts-wrapper" id="contacts">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-tag">Контакты и заявка</div>
+        <h2 class="section-title">Обсудим ваш проект</h2>
+      </div>
+    </div>
+
+    <div class="contacts-grid">
+      <div class="info-column">
+        <div class="card">
+          <h3 class="card-title">Напишите нам в личные сообщения</h3>
+          <p class="card-text">
+            Отвечаем в течение 15 минут в рабочее время. Можно прислать просто голосовое или пару слов о задаче — поможем подобрать формат.
+          </p>
+          <div class="messengers-grid">
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="messenger-btn">
+              <strong>Telegram</strong>
+            </a>
+            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="messenger-btn">
+              <strong>VK</strong>
+            </a>
+            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="messenger-btn">
+              <strong>MAX</strong>
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="flex: 1;">
+          <h3 class="card-title">Как мы работаем</h3>
+          <ul class="terms-list">
+            <li>
+              <span class="terms-check">✓</span>
+              <span><strong>Оплата 50/50</strong> — половина перед стартом работ, остаток только после того, как вы проверите готовый сайт.</span>
+            </li>
+            <li>
+              <span class="terms-check">✓</span>
+              <span><strong>Без навязчивых звонков</strong> — общаемся там, где удобно вам (в личных сообщениях или по звонку по желанию).</span>
+            </li>
+            <li>
+              <span class="terms-check">✓</span>
+              <span><strong>Гарантия 14 дней</strong> — бесплатно поправим любые недочеты после запуска проекта.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div id="orderFormContainer">
+          <h3 class="card-title" style="margin-bottom: 14px;">Ваша корзина и заявка</h3>
+
+          <div class="order-cart-box">
+            <div id="orderCartContainer">
+              <p class="order-empty-note">В корзине пока ничего нет. Выберите тариф в разделе «Цены» или опишите задачу в комментарии.</p>
+            </div>
+            <div class="order-total-row" id="orderTotalRow">
+              <span>Итоговая сумма:</span>
+              <span id="orderSummaryTotal"></span>
+            </div>
+          </div>
+
+          <form id="orderForm">
+            <div class="form-fields">
+              <div class="order-row-2col">
+                <input class="input-control" id="clientFirstName" type="text" placeholder="Имя *" required>
+                <input class="input-control" id="clientLastName" type="text" placeholder="Фамилия *" required>
+              </div>
+              <input class="input-control" id="clientBusiness" type="text" placeholder="Название бизнеса *" required>
+              <div class="order-row-2col">
+                <input class="input-control" id="clientPhone" type="tel" placeholder="Телефон *" required>
+                <input class="input-control" id="clientEmail" type="email" placeholder="Почта *" required>
+              </div>
+              <textarea class="input-control" id="clientComment" placeholder="Комментарий к проекту"></textarea>
+            </div>
+
+            <button class="btn-purple-submit" type="submit">Отправить</button>
+          </form>
+        </div>
+
+        <div class="success-state" id="successState">
+          <div class="success-icon">✓</div>
+          <h3 class="success-title">Спасибо, заявка отправлена</h3>
+          <p class="success-desc">Мы свяжемся с вами в ближайшее время для обсуждения деталей.</p>
+          <button class="btn-purple-submit" id="resetFormBtn" type="button" style="max-width: 240px; margin-top: 8px;">отправить еще одну</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <div class="footer-copy">© 2026 SOLLIGITAL. Разработка сайтов под ключ. Все права защищены.</div>
+      <div class="footer-disclaimer">
+        Информация на сайте носит ознакомительный характер и не является публичной офертой, определяемой положениями ст. 437 ГК РФ.<br>
+        Отправляя заявку, вы соглашаетесь на обработку персональных данных в соответствии с ФЗ № 152-ФЗ и <button type="button" class="policy-link" id="openPolicyBtn">Политикой конфиденциальности</button>.
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно Политики конфиденциальности -->
+  <div class="modal-overlay" id="policyModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="project-type-badge">Документ • 152-ФЗ</span>
+        <button class="modal-close" id="policyClose" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <h3 class="modal-title">Политика конфиденциальности</h3>
+      <div class="policy-content">
+        <p>Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных данных пользователей сайта студии веб-разработки <strong>SOLLIGITAL</strong>.</p>
+        <h4>1. Какие данные мы собираем</h4>
+        <p>При заполнении формы заявки на сайте вы добровольно предоставляете: имя, фамилию, название бизнеса, контактный телефон, адрес электронной почты и комментарий к проекту.</p>
+        <h4>2. Цели обработки данных</h4>
+        <p>Данные используются исключительно для связи с вами, расчета стоимости разработки сайта, подготовки коммерческого предложения и исполнения обязательств по проекту.</p>
+        <h4>3. Защита и передача третьим лицам</h4>
+        <p>Мы не передаем и не продаем ваши персональные данные третьим лицам, за исключением случаев, прямо предусмотренных законодательством РФ.</p>
+        <h4>4. Отзыв согласия</h4>
+        <p>Вы можете в любой момент запросить удаление ваших контактных данных, написав нам в личные сообщения в Telegram (@Sol1igital), VK или MAX.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    // === Тема, шапка и калькулятор (1-й и 2-й блоки) ===
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    const cartBtn = document.getElementById('cartBtn');
+    const cartWrapper = document.getElementById('cartWrapper');
+    const cartDropdown = document.getElementById('cartDropdown');
+    const cartContent = document.getElementById('cartContent');
+    const cartCountEl = document.getElementById('cartCount');
+
+    cartBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cartWrapper.classList.toggle('active');
+      document.querySelectorAll('.help-wrapper').forEach(w => w.classList.remove('active'));
+    });
+
+    cartDropdown.addEventListener('click', (e) => e.stopPropagation());
+
+    document.querySelectorAll('.help-wrapper').forEach(wrapper => {
+      const btn = wrapper.querySelector('.btn-help');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        cartWrapper.classList.remove('active');
+        document.querySelectorAll('.help-wrapper').forEach(w => {
+          if (w !== wrapper) w.classList.remove('active');
+        });
+        wrapper.classList.toggle('active');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.help-wrapper').forEach(w => w.classList.remove('active'));
+      cartWrapper.classList.remove('active');
+    });
+
+    function handleCollectAction() {
+      const target = document.getElementById('prices');
+      cartWrapper.classList.remove('active');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('collectBtn').addEventListener('click', handleCollectAction);
+
+    document.querySelectorAll('.base-item-checkbox').forEach(cb => {
+      const row = cb.closest('.base-toggle-row');
+      cb.addEventListener('change', () => {
+        if (row) row.classList.toggle('is-disabled', !cb.checked);
+      });
+    });
+
+    const cards = document.querySelectorAll('.tariff-card');
+    const globalTotalEl = document.getElementById('globalTotal');
+
+    function formatPrice(num, isFrom = false) {
+      return (isFrom ? 'от ' : '') + num.toLocaleString('ru-RU') + ' р';
+    }
+
+    function formatPriceRub(num, isFrom = false) {
+      return (isFrom ? 'от ' : '') + num.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function recalculateAll() {
+      let grandTotal = 0;
+      let totalItemsCount = 0;
+      let hasFromPrice = false;
+      let cartGroupsHtml = '';
+
+      cards.forEach(card => {
+        const isSelected = card.classList.contains('selected');
+        const cardId = card.dataset.id;
+        const tariffName = card.dataset.name;
+        const basePrice = Number(card.dataset.base);
+        const checkboxes = card.querySelectorAll('.addon-checkbox');
+        const cardTotalText = card.querySelector('.card-total-text');
+
+        let addonsSum = 0;
+        let cardHasFrom = false;
+        let selectedAddons = [];
+
+        checkboxes.forEach((cb, index) => {
+          if (cb.checked) {
+            const addonPrice = Number(cb.dataset.price);
+            const isFrom = cb.dataset.from === '1';
+            if (isFrom) {
+              cardHasFrom = true;
+              hasFromPrice = true;
+            }
+            addonsSum += addonPrice;
+            selectedAddons.push({ index, name: cb.dataset.name, price: addonPrice, isFrom });
+          }
+        });
+
+        const cardTotal = isSelected ? (basePrice + addonsSum) : 0;
+        cardTotalText.textContent = formatPriceRub(cardTotal, isSelected && cardHasFrom);
+        grandTotal += cardTotal;
+
+        if (isSelected) {
+          totalItemsCount += 1 + selectedAddons.length;
+          cartGroupsHtml += `
+            <div class="cart-group">
+              <div class="cart-item-row">
+                <div class="cart-item-left">
+                  <span class="cart-dot"></span>
+                  <span class="cart-item-name">${tariffName}</span>
+                </div>
+                <div class="cart-item-right">
+                  <span class="cart-item-price">${formatPrice(basePrice)}</span>
+                  <button class="cart-remove-btn" type="button" data-action="remove-tariff" data-card="${cardId}" title="Убрать тариф">✕</button>
+                </div>
+              </div>
+          `;
+
+          selectedAddons.forEach(addon => {
+            cartGroupsHtml += `
+              <div class="cart-item-row sub-item">
+                <div class="cart-item-left">
+                  <span class="cart-dot"></span>
+                  <span class="cart-item-name">${addon.name}</span>
+                </div>
+                <div class="cart-item-right">
+                  <span class="cart-item-price">${formatPrice(addon.price, addon.isFrom)}</span>
+                  <button class="cart-remove-btn" type="button" data-action="remove-addon" data-card="${cardId}" data-addon-index="${addon.index}" title="Убрать опцию">✕</button>
+                </div>
+              </div>
+            `;
+          });
+          cartGroupsHtml += `</div>`;
+        }
+      });
+
+      globalTotalEl.textContent = formatPriceRub(grandTotal, hasFromPrice);
+      cartCountEl.textContent = totalItemsCount;
+
+      if (totalItemsCount === 0) {
+        cartContent.innerHTML = `
+          <p class="cart-empty-text">В корзине пока пусто. Соберите корзину в пару кликов, выбрав нужные услуги.</p>
+          <button class="btn-primary cart-dropdown-btn" id="cartCollectBtn" type="button">собрать в пару кликов</button>
+        `;
+        document.getElementById('cartCollectBtn').addEventListener('click', handleCollectAction);
+      } else {
+        cartContent.innerHTML = `
+          <div class="cart-items-list">${cartGroupsHtml}</div>
+          <div class="cart-total-bar">
+            <span>Итого:</span>
+            <span>${formatPriceRub(grandTotal, hasFromPrice)}</span>
+          </div>
+          <button class="btn-primary cart-dropdown-btn" id="cartOrderBtn" type="button">оформить заказ</button>
+        `;
+
+        cartContent.querySelectorAll('.cart-remove-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetCard = document.querySelector(`.tariff-card[data-id="${btn.dataset.card}"]`);
+            if (!targetCard) return;
+            if (btn.dataset.action === 'remove-tariff') {
+              targetCard.classList.remove('selected');
+              targetCard.querySelectorAll('.addon-checkbox').forEach(cb => cb.checked = false);
+            } else if (btn.dataset.action === 'remove-addon') {
+              const checkboxes = targetCard.querySelectorAll('.addon-checkbox');
+              const cb = checkboxes[Number(btn.dataset.addonIndex)];
+              if (cb) cb.checked = false;
+            }
+            recalculateAll();
+          });
+        });
+
+        document.getElementById('cartOrderBtn').addEventListener('click', () => {
+          cartWrapper.classList.remove('active');
+          syncCartToOrderForm();
+          document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      syncCartToOrderForm();
+    }
+
+    cards.forEach(card => {
+      const selectBtn = card.querySelector('.select-tariff-btn');
+      const checkboxes = card.querySelectorAll('.addon-checkbox');
+      const resetAddonsBtn = card.querySelector('.reset-addons-btn');
+
+      selectBtn.addEventListener('click', () => {
+        card.classList.toggle('selected');
+        if (!card.classList.contains('selected')) {
+          checkboxes.forEach(cb => cb.checked = false);
+        }
+        recalculateAll();
+      });
+
+      checkboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked && !card.classList.contains('selected')) {
+            card.classList.add('selected');
+          }
+          recalculateAll();
+        });
+      });
+
+      resetAddonsBtn.addEventListener('click', () => {
+        checkboxes.forEach(cb => cb.checked = false);
+        recalculateAll();
+      });
+    });
+
+    // === Портфолио (3-й блок) ===
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    const modal = document.getElementById('projectModal');
+    const modalBox = document.getElementById('modalBox');
+    const modalClose = document.getElementById('modalClose');
+    const modalType = document.getElementById('modalType');
+    const modalUrl = document.getElementById('modalUrl');
+    const modalBodyContent = document.getElementById('modalBodyContent');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalOrderBtn = document.getElementById('modalOrderBtn');
+
+    const landingDesigns = {
+      'landing-auto': `
+        <div class="design-showcase-container">
+          <div class="ld-auto">
+            <div class="ld-auto-nav">
+              <div class="ld-auto-logo">AUTO<span>SHINE</span></div>
+              <div class="ld-auto-menu"><span>Услуги</span><span>Калькулятор</span><span>Примеры работ</span><span>Контакты</span></div>
+              <div class="ld-auto-call">+7 (900) 412-88-10</div>
+            </div>
+            <div class="ld-auto-hero">
+              <div>
+                                <div class="ld-auto-h1">Защита кузова полиуретаном и керамикой за 1 день</div>
+                <div class="ld-auto-p">Сохраним заводской блеск автомобиля на 5 лет. Гарантия на пленку и работу по договору.</div>
+                <div class="ld-auto-btns">
+                  <div class="ld-auto-btn-main">Рассчитать стоимость</div>
+                  <div class="ld-auto-btn-sec">Написать в Telegram</div>
+                </div>
+              </div>
+              <div class="ld-auto-calc-card">
+                <div class="ld-auto-calc-title">Быстрый расчет по классу авто</div>
+                <div class="ld-auto-option"><span>Класс: Кроссовер / Внедорожник</span><span>Выбрано</span></div>
+                <div class="ld-auto-option"><span>Оклейка зон риска пленкой</span><span>38 000 ₽</span></div>
+                <div class="ld-auto-option"><span>Керамика кузова в 2 слоя</span><span>24 000 ₽</span></div>
+              </div>
+            </div>
+            <div class="ld-auto-grid">
+              <div class="ld-auto-service"><div class="ld-auto-service-t">Бронирование кузова</div><div class="ld-auto-service-s">Антигравийная пленка SunTek</div><div class="ld-auto-service-p">от 35 000 ₽</div></div>
+              <div class="ld-auto-service"><div class="ld-auto-service-t">Полировка + Керамика</div><div class="ld-auto-service-s">Глубокий цвет и гидрофоб</div><div class="ld-auto-service-p">от 22 000 ₽</div></div>
+              <div class="ld-auto-service"><div class="ld-auto-service-t">Детейлинг-химчистка</div><div class="ld-auto-service-s">Очистка кожи и паровая обработка</div><div class="ld-auto-service-p">от 14 000 ₽</div></div>
+            </div>
+          </div>
+        </div>`,
+      'landing-remont': `
+        <div class="design-showcase-container">
+          <div class="ld-remont">
+            <div class="ld-remont-nav">
+              <div class="ld-remont-logo"><span class="ld-remont-dot"></span>МАСТЕРДОМ</div>
+              <div class="ld-remont-menu"><span>Виды ремонта</span><span>Портфолио</span><span>Смета</span><span>Отзывы</span></div>
+              <div class="ld-remont-phone">Выезд замерщика — 0 ₽</div>
+            </div>
+            <div class="ld-remont-hero">
+              <div>
+                <span class="ld-remont-tag">Работаем по договору и смете</span>
+                <div class="ld-remont-h1">Ремонт квартир под ключ с фиксированной ценой</div>
+                <div class="ld-remont-p">Сдаем объекты точно в срок. Ежедневный фотоотчет в Telegram и гарантия 3 года на все виды работ.</div>
+                <div class="ld-remont-cta">Получить точную смету</div>
+              </div>
+              <div class="ld-remont-smeta">
+                <div class="ld-remont-smeta-title">Экспресс-расчет ремонта</div>
+                <div class="ld-remont-field"><span>Тип жилья:</span><strong>Новостройка</strong></div>
+                <div class="ld-remont-field"><span>Площадь квартиры:</span><strong>64 м²</strong></div>
+                <div class="ld-remont-field"><span>Формат:</span><strong>Капитальный под ключ</strong></div>
+              </div>
+            </div>
+            <div class="ld-remont-steps">
+              <div class="ld-remont-step"><div class="ld-remont-step-num">01 / ЗАМЕР</div><div class="ld-remont-step-t">Бесплатный выезд</div><div class="ld-remont-step-s">Инженер приедет в день обращения и составит смету</div></div>
+              <div class="ld-remont-step"><div class="ld-remont-step-num">02 / ДОГОВОР</div><div class="ld-remont-step-t">Цена не вырастет</div><div class="ld-remont-step-s">Фиксируем стоимость материалов и работ до старта</div></div>
+              <div class="ld-remont-step"><div class="ld-remont-step-num">03 / СДАЧА</div><div class="ld-remont-step-t">Оплата по этапам</div><div class="ld-remont-step-s">Платите только после приемки каждого этапа</div></div>
+            </div>
+          </div>
+        </div>`
+    };
+
+    projectCards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalType.textContent = card.dataset.type;
+        modalPrice.textContent = 'Бюджет проекта: ' + card.dataset.price;
+        const designKey = card.dataset.design;
+        if (designKey && landingDesigns[designKey]) {
+          modalBox.classList.add('is-design-showcase');
+          modalUrl.style.display = 'inline-block';
+          modalUrl.textContent = card.dataset.url || '';
+          modalBodyContent.innerHTML = landingDesigns[designKey];
+        } else {
+          modalBox.classList.remove('is-design-showcase');
+          modalUrl.style.display = 'none';
+          const items = (card.dataset.features || '').split('|').filter(Boolean);
+          modalBodyContent.innerHTML = '<h3 class="modal-title">' + card.dataset.title + '</h3><p class="modal-text">' + card.dataset.desc + '</p><ul class="modal-list">' + items.map(i => '<li><span>✓</span><span>' + i + '</span></li>').join('') + '</ul>';
+        }
+        modal.classList.add('active');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+    modalOrderBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+      document.getElementById('prices')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // === Политика конфиденциальности и форма заявки (4-й блок) ===
+    const policyModal = document.getElementById('policyModal');
+    document.getElementById('openPolicyBtn').addEventListener('click', () => policyModal.classList.add('active'));
+    document.getElementById('policyClose').addEventListener('click', () => policyModal.classList.remove('active'));
+    policyModal.addEventListener('click', (e) => { if (e.target === policyModal) policyModal.classList.remove('active'); });
+
+    const orderForm = document.getElementById('orderForm');
+    const orderFormContainer = document.getElementById('orderFormContainer');
+    const successState = document.getElementById('successState');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+    const orderCartContainer = document.getElementById('orderCartContainer');
+    const orderTotalRow = document.getElementById('orderTotalRow');
+    const orderSummaryTotal = document.getElementById('orderSummaryTotal');
+
+    function syncCartToOrderForm() {
+      if (!orderCartContainer) return;
+      const selectedCards = document.querySelectorAll('.tariff-card.selected');
+      if (selectedCards.length > 0) {
+        let html = '<div class="order-cart-list">';
+        selectedCards.forEach(card => {
+          const base = Number(card.dataset.base).toLocaleString('ru-RU') + ' ₽';
+          html += '<div class="order-cart-item"><div class="order-cart-left"><span class="order-cart-dot"></span><strong>' + card.dataset.name + '</strong></div><strong>' + base + '</strong></div>';
+          card.querySelectorAll('.addon-checkbox:checked').forEach(cb => {
+            const pr = (cb.dataset.from === '1' ? 'от ' : '') + Number(cb.dataset.price).toLocaleString('ru-RU') + ' ₽';
+            html += '<div class="order-cart-item is-addon"><div class="order-cart-left"><span class="order-cart-dot"></span><span>' + cb.dataset.name + '</span></div><strong>' + pr + '</strong></div>';
+          });
+        });
+        html += '</div>';
+        orderCartContainer.innerHTML = html;
+        orderSummaryTotal.textContent = globalTotalEl.textContent;
+        orderTotalRow.classList.add('visible');
+      } else {
+        orderCartContainer.innerHTML = '<p class="order-empty-note">В корзине пока ничего нет. Выберите тариф в разделе «Цены» или опишите задачу в комментарии.</p>';
+        orderTotalRow.classList.remove('visible');
+      }
+    }
+ const WEB3FORMS_KEY = '13d08c9a-12ec-4e3e-b8a4-28ab50685e3b';
+
+    orderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const submitBtn = orderForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Отправляем...';
+      submitBtn.disabled = true;
+
+      const firstName = document.getElementById('clientFirstName').value.trim();
+      const lastName = document.getElementById('clientLastName').value.trim();
+      const business = document.getElementById('clientBusiness').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const comment = document.getElementById('clientComment').value.trim() || 'нет комментария';
+
+      const cartItems = Array.from(document.querySelectorAll('#orderCartContainer .order-cart-item'))
+        .map(el => el.innerText.replace(/\n+/g, ' — '))
+        .join('; ');
+      const totalSum = document.getElementById('orderSummaryTotal')?.textContent || 'не выбрано';
+
+const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: 'Новая заявка с сайта SOLLIGITAL',
+            from_name: 'Сайт SOLLIGITAL',
+            Клиент: `${firstName} ${lastName}`,
+            Бизнес: business,
+            Телефон: phone,
+            Почта: email,
+            Комментарий: comment,
+            Корзина: cartItems || 'Индивидуальный расчет',
+            Итоговая_сумма: totalSum
+          })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          orderFormContainer.style.display = 'none';
+          successState.classList.add('active');
+        } else {
+          alert('Ошибка при отправке. Напишите нам напрямую в Telegram или MAX.');
+        }
+      } catch (err) {
+        alert('Ошибка сети при отправке. Напишите нам напрямую в Telegram или MAX.');
+      } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+
+
+    resetFormBtn.addEventListener('click', () => {
+      orderForm.reset();
+      successState.classList.remove('active');
+      orderFormContainer.style.display = 'block';
+    });
+
+    recalculateAll();
+  </script>
+</body>
+</html>
