@@ -233,9 +233,11 @@
 .filter-btn { background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-pill); cursor: pointer; transition: var(--transition); }
 .filter-btn:hover { color: var(--text-main); }
 .filter-btn.active { background-color: var(--btn-dark); color: var(--btn-dark-text); }
+    .filter-btn:active { transform: scale(0.96); }
 .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .project-card { background-color: var(--bg-card); border-radius: var(--radius-lg); padding: 22px; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: var(--transition); cursor: pointer; }
 .project-card.hidden { display: none; }
+      .project-card:not(.hidden) { animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); background-color: var(--bg-card-hover); border-color: var(--accent-blue); }
 .project-preview { position: relative; height: 190px; border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border: 1px solid var(--border-subtle); }
 .preview-blue { background: linear-gradient(135deg, rgba(38, 136, 235, 0.16), rgba(99, 102, 241, 0.18)); }
