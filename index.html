@@ -397,6 +397,9 @@ to { opacity: 1; transform: translateY(0); }
             .help-wrapper { position: static; }
       .tariff-card, .calc-card, .base-toggle-row { position: relative; }
       .tooltip { left: 10px; right: 10px; width: auto; max-width: none; bottom: calc(100% + 8px); z-index: 60; }
+            .head-controls, .filter-group { width: 100%; }
+      .filter-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 5px; align-items: stretch; }
+      .filter-btn { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 4px; font-size: 11.5px; line-height: 1.15; white-space: nowrap; text-align: center; }
       .ld-auto-menu, .ld-remont-menu { display: none; }
     }
   </style>
