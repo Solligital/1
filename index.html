@@ -98,11 +98,11 @@
     .logo-mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-blue), #6366f1); color: #fff; font-size: 14px; font-weight: 700; }
  .logo-svg { height: 34px; width: auto; display: block; color: var(--text-main); transition: var(--transition); }
 
-    .nav { display: flex; align-items: center; gap: 28px; }
-    .nav a { text-decoration: none; color: var(--text-muted); font-size: 15px; font-weight: 500; position: relative; transition: color 0.25s ease; }
-    .nav a::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; border-radius: 2px; background-color: var(--accent-blue); transition: width 0.25s ease; }
+    .nav { position: relative; display: flex; align-items: center; gap: 28px; }
+    .nav a { display: inline-block; text-decoration: none; color: var(--text-muted); font-size: 15px; font-weight: 500; transform-origin: center; transition: color 0.3s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     .nav a:hover { color: var(--text-main); }
-    .nav a:hover::after { width: 100%; }
+    .nav a.active { color: var(--text-main); font-weight: 600; transform: scale(1.08); }
+    .nav-indicator { position: absolute; bottom: -5px; left: 0; height: 2.5px; border-radius: 2px; background-color: var(--accent-blue); pointer-events: none; opacity: 0; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
 
     .header-right { display: flex; align-items: center; gap: 16px; }
     .cart-wrapper { position: relative; }
@@ -429,6 +429,7 @@ to { opacity: 1; transform: translateY(0); }
           <a href="#prices">цены</a>
           <a href="#portfolio">портфолио</a>
           <a href="#contacts">контакты</a>
+          <span class="nav-indicator" id="navIndicator"></span>
         </nav>
       </div>
 
@@ -1603,6 +1604,47 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
     if (localStorage.getItem('cookieAccepted') === '1') {
       document.getElementById('cookieBanner').style.display = 'none';
     }
+      const navLinks = document.querySelectorAll('#mainNav a');
+    const navIndicator = document.getElementById('navIndicator');
+    const navSections = ['prices', 'portfolio', 'contacts'].map(id => document.getElementById(id)).filter(Boolean);
+
+    function moveNavIndicator(activeLink) {
+      if (!navIndicator || !activeLink) {
+        if (navIndicator) navIndicator.style.opacity = '0';
+        return;
+      }
+      navIndicator.style.width = activeLink.offsetWidth + 'px';
+      navIndicator.style.transform = 'translateX(' + activeLink.offsetLeft + 'px)';
+      navIndicator.style.opacity = '1';
+    }
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 220;
+      let currentId = '';
+
+      navSections.forEach(sec => {
+        if (scrollPos >= sec.offsetTop) {
+          currentId = sec.id;
+        }
+      });
+
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
+        currentId = 'contacts';
+      }
+
+      let activeEl = null;
+      navLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === '#' + currentId;
+        link.classList.toggle('active', isMatch);
+        if (isMatch) activeEl = link;
+      });
+
+      moveNavIndicator(activeEl);
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('resize', updateActiveNav);
+    updateActiveNav();
   </script>
 </body>
 </html>
