@@ -1104,9 +1104,10 @@ to { opacity: 1; transform: translateY(0); }
               <span>Итоговая сумма:</span>
               <span id="orderSummaryTotal"></span>
             </div>
-          </div>
+               </div>
 
           <form id="orderForm">
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
             <div class="form-fields">
               <div class="order-row-2col">
                 <input class="input-control" id="clientFirstName" type="text" placeholder="Имя *" required>
@@ -1556,6 +1557,7 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
           },
           body: JSON.stringify({
             access_key: WEB3FORMS_KEY,
+            botcheck: document.querySelector('input[name="botcheck"]')?.checked || false,
             subject: 'Новая заявка с сайта SOLLIGITAL',
             from_name: 'Сайт SOLLIGITAL',
             Клиент: `${firstName} ${lastName}`,
