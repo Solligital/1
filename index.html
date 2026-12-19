@@ -1604,9 +1604,10 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
     if (localStorage.getItem('cookieAccepted') === '1') {
       document.getElementById('cookieBanner').style.display = 'none';
     }
-      const navLinks = document.querySelectorAll('#mainNav a');
+          const navLinks = document.querySelectorAll('#mainNav a');
     const navIndicator = document.getElementById('navIndicator');
     const navSections = ['prices', 'portfolio', 'contacts'].map(id => document.getElementById(id)).filter(Boolean);
+    let navClickLock = null;
 
     function moveNavIndicator(activeLink) {
       if (!navIndicator || !activeLink) {
@@ -1618,7 +1619,27 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
       navIndicator.style.opacity = '1';
     }
 
+    function setActiveNavById(targetId) {
+      let activeEl = null;
+      navLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === '#' + targetId;
+        link.classList.toggle('active', isMatch);
+        if (isMatch) activeEl = link;
+      });
+      moveNavIndicator(activeEl);
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('href').slice(1);
+        setActiveNavById(targetId);
+        clearTimeout(navClickLock);
+        navClickLock = setTimeout(() => { navClickLock = null; }, 850);
+      });
+    });
+
     function updateActiveNav() {
+      if (navClickLock) return;
       const scrollPos = window.scrollY + 220;
       let currentId = '';
 
@@ -1632,14 +1653,7 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
         currentId = 'contacts';
       }
 
-      let activeEl = null;
-      navLinks.forEach(link => {
-        const isMatch = link.getAttribute('href') === '#' + currentId;
-        link.classList.toggle('active', isMatch);
-        if (isMatch) activeEl = link;
-      });
-
-      moveNavIndicator(activeEl);
+      setActiveNavById(currentId);
     }
 
     window.addEventListener('scroll', updateActiveNav, { passive: true });
