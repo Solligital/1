@@ -229,13 +229,16 @@
 .custom-check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--text-muted); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; flex-shrink: 0; margin-top: 1px; transition: var(--transition); }
 .option-item input:checked + .option-label-group .custom-check { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #ffffff; }
 .option-price { font-size: 13px; font-weight: 700; color: var(--accent-blue); white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+    .toggle-card-desc-btn { background-color: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-subtle); padding: 11px 14px; border-radius: var(--radius-md); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: var(--transition); }
+    .toggle-card-desc-btn:hover { border-color: var(--accent-blue); color: var(--text-main); }
+    .tariff-card.card-desc-open .toggle-card-desc-btn { background-color: var(--accent-blue-soft); border-color: var(--accent-blue); color: var(--accent-blue); }
     .desc-details { display: none; }
-    .is-desc-open  .desc-details,
-    .prices-wrapper.all-desc-open .desc-details { display: inline; }
-    .desc-toggle-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border-subtle); background-color: var(--bg-surface); color: var(--text-muted); font-size: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-top: 1px; transition: var(--transition); }
+    .is-desc-open .desc-details,
+    .tariff-card.card-desc-open .desc-details { display: inline; }
+    .desc-toggle-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border-subtle); background-color: var(--bg-card); color: var(--text-muted); font-size: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: var(--transition); }
     .desc-toggle-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
     .is-desc-open .desc-toggle-btn,
-    .prices-wrapper.all-desc-open .desc-toggle-btn { transform: rotate(180deg); color: var(--accent-blue); border-color: var(--accent-blue); }
+    .tariff-card.card-desc-open .desc-toggle-btn { transform: rotate(180deg); color: var(--accent-blue); border-color: var(--accent-blue); }
 .tariff-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
 .tariff-total-label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
 .card-total-text { font-size: 16px; font-weight: 700; color: var(--text-main); }
@@ -519,9 +522,6 @@ to { opacity: 1; transform: translateY(0); }
         <div class="section-tag">Калькулятор стоимости</div>
         <h2 class="section-title">Выберите формат сайта</h2>
       </div>
-      <button type="button" class="cart-btn" id="toggleAllDescBtn" style="font-size: 13px; padding: 9px 16px;">
-        раскрыть описания
-      </button>
     </div>
 
     <div class="tariffs-grid">
@@ -612,6 +612,7 @@ to { opacity: 1; transform: translateY(0); }
               <span>Дополнительные модули</span>
               <span class="toggle-addons-arrow">▼</span>
             </button>
+            <button class="toggle-card-desc-btn" type="button" title="Раскрыть все описания модулей">описания</button>
             <button class="reset-addons-btn" type="button" title="Сбросить выбранные модули">✕</button>
           </div>
           <div class="addons-collapsible">
@@ -784,6 +785,7 @@ to { opacity: 1; transform: translateY(0); }
               <span>Дополнительные модули</span>
               <span class="toggle-addons-arrow">▼</span>
             </button>
+            <button class="toggle-card-desc-btn" type="button" title="Раскрыть все описания модулей">описания</button>
             <button class="reset-addons-btn" type="button" title="Сбросить выбранные модули">✕</button>
           </div>
           <div class="addons-collapsible">
@@ -1623,11 +1625,9 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
       successState.classList.remove('active');
       orderFormContainer.style.display = 'block';
     });
-    // Сворачивание описаний в тарифах (Этап 2.2)
-    document.querySelectorAll('.included-item, .base-toggle-row, .option-item').forEach(row => {
-      const textSpan = row.classList.contains('included-item')
-        ? row.querySelector('span:last-child')
-        : row.querySelector('.base-toggle-text, .option-label-group > span:last-child');
+    // Сворачивание описаний только у доп. модулей
+    document.querySelectorAll('.option-item').forEach(row => {
+      const textSpan = row.querySelector('.option-label-group > span:last-child');
       if (!textSpan || !textSpan.innerHTML.includes('—')) return;
       const idx = textSpan.innerHTML.indexOf('—');
       const titlePart = textSpan.innerHTML.slice(0, idx);
@@ -1657,14 +1657,16 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
       }
     });
 
-    const toggleAllDescBtn = document.getElementById('toggleAllDescBtn');
-    const pricesWrapper = document.getElementById('prices');
-    if (toggleAllDescBtn && pricesWrapper) {
-      toggleAllDescBtn.addEventListener('click', () => {
-        const isOpen = pricesWrapper.classList.toggle('all-desc-open');
-        toggleAllDescBtn.textContent = isOpen ? 'скрыть описания' : 'раскрыть описания';
-      });
-    }
+    document.querySelectorAll('.tariff-card').forEach(card => {
+      const descAllBtn = card.querySelector('.toggle-card-desc-btn');
+      if (descAllBtn) {
+        descAllBtn.addEventListener('click', () => {
+          const isOpen = card.classList.toggle('card-desc-open');
+          descAllBtn.textContent = isOpen ? 'скрыть' : 'описания';
+          if (isOpen) card.classList.add('addons-open');
+        });
+      }
+    });
 
     recalculateAll();
     const cookieBanner = document.getElementById('cookieBanner');
