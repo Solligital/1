@@ -211,10 +211,13 @@
     .base-toggle-label input:checked + .base-custom-check { background-color: var(--accent-green); border-color: var(--accent-green); color: #ffffff; }
     .base-toggle-text strong { color: var(--text-main); font-weight: 600; }
 
+    .addons-toggle-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .toggle-addons-btn { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; background-color: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-subtle); padding: 11px 16px; border-radius: var(--radius-md); font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .toggle-addons-btn:hover { border-color: var(--accent-blue); background-color: var(--bg-card-hover); }
+    .toggle-addons-arrow { font-size: 11px; color: var(--text-muted); transition: transform 0.3s ease; }
+    .tariff-card.addons-open .toggle-addons-arrow { transform: rotate(180deg); color: var(--accent-blue); }
     .addons-collapsible { display: none; }
-    .tariff-card.selected .addons-collapsible { display: block; animation: fadeUp 0.35s ease both; }
-    .options-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .options-subtitle { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .tariff-card.addons-open .addons-collapsible { display: block; animation: fadeUp 0.35s ease both; }
     .reset-addons-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border-subtle); background-color: var(--bg-surface); color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: var(--transition); }.reset-addons-btn:hover { background-color: #ef4444; border-color: #ef4444; color: #ffffff; transform: rotate(90deg); }
 .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
 .option-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background-color: var(--bg-surface); padding: 13px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer; user-select: none; transition: var(--transition); }
@@ -594,12 +597,14 @@ to { opacity: 1; transform: translateY(0); }
               </div>
             </div>
           </div>
-
+          <div class="addons-toggle-bar">
+            <button class="toggle-addons-btn" type="button">
+              <span>Дополнительные модули</span>
+              <span class="toggle-addons-arrow">▼</span>
+            </button>
+            <button class="reset-addons-btn" type="button" title="Сбросить выбранные модули">✕</button>
+          </div>
           <div class="addons-collapsible">
-            <div class="options-header">
-              <div class="options-subtitle">Дополнительные модули:</div>
-              <button class="reset-addons-btn" type="button" title="Сбросить выбранные модули">✕</button>
-            </div>
             <div class="options-list">
               <label class="option-item">
                 <input type="checkbox" class="addon-checkbox" data-name="Помощь с доменом и хостингом" data-price="1000" data-from="1">
@@ -764,11 +769,14 @@ to { opacity: 1; transform: translateY(0); }
             </div>
           </div>
 
+          <div class="addons-toggle-bar">
+            <button class="toggle-addons-btn" type="button">
+              <span>Дополнительные модули</span>
+              <span class="toggle-addons-arrow">▼</span>
+            </button>
+            <button class="reset-addons-btn" type="button" title="Сбросить выбранные модули">✕</button>
+          </div>
           <div class="addons-collapsible">
-            <div class="options-header">
-              <div class="options-subtitle">Дополнительные модули:</div>
-              <button class="reset-addons-btn" type="button" title="Сбросить выбранные модули">✕</button>
-            </div>
             <div class="options-list">
               <label class="option-item">
                 <input type="checkbox" class="addon-checkbox" data-name="Помощь с доменом и хостингом" data-price="1000" data-from="1">
@@ -1355,6 +1363,12 @@ to { opacity: 1; transform: translateY(0); }
       const selectBtn = card.querySelector('.select-tariff-btn');
       const checkboxes = card.querySelectorAll('.addon-checkbox');
       const resetAddonsBtn = card.querySelector('.reset-addons-btn');
+      const toggleAddonsBtn = card.querySelector('.toggle-addons-btn');
+      if (toggleAddonsBtn) {
+        toggleAddonsBtn.addEventListener('click', () => {
+          card.classList.toggle('addons-open');
+        });
+      }
 
       selectBtn.addEventListener('click', () => {
         card.classList.toggle('selected');
