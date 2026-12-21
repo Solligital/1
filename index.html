@@ -243,10 +243,11 @@
 .tariff-total-label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
 .card-total-text { font-size: 16px; font-weight: 700; color: var(--text-main); }
 .head-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.filter-group { display: inline-flex; align-items: center; gap: 6px; background-color: var(--bg-card); padding: 5px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); }
-.filter-btn { background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-pill); cursor: pointer; transition: var(--transition); }
-.filter-btn:hover { color: var(--text-main); }
-.filter-btn.active { background-color: var(--btn-dark); color: var(--btn-dark-text); }
+    .filter-group { position: relative; display: inline-flex; align-items: center; gap: 6px; background-color: var(--bg-card); padding: 5px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); }
+    .filter-glider { position: absolute; top: 5px; bottom: 5px; left: 0; border-radius: var(--radius-pill); background-color: var(--btn-dark); z-index: 1; pointer-events: none; transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    .filter-btn { position: relative; z-index: 2; background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-pill); cursor: pointer; transition: color 0.25s ease, transform 0.2s ease; }
+    .filter-btn:hover { color: var(--text-main); }
+    .filter-btn.active { color: var(--btn-dark-text); }
     .filter-btn:active { transform: scale(0.96); }
 .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .project-card { background-color: var(--bg-card); border-radius: var(--radius-lg); padding: 22px; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: var(--transition); cursor: pointer; }
@@ -882,6 +883,7 @@ to { opacity: 1; transform: translateY(0); }
 
       <div class="head-controls">
         <div class="filter-group">
+          <span class="filter-glider" id="filterGlider"></span>
           <button class="filter-btn active" type="button" data-filter="all">все работы</button>
           <button class="filter-btn" type="button" data-filter="landing">лендинги</button>
           <button class="filter-btn" type="button" data-filter="medium">средние сайты</button>
@@ -1407,12 +1409,20 @@ to { opacity: 1; transform: translateY(0); }
 
     // === Портфолио (3-й блок) ===
     const filterBtns = document.querySelectorAll('.filter-btn');
+    const filterGlider = document.getElementById('filterGlider');
     const projectCards = document.querySelectorAll('.project-card');
+
+    function moveFilterGlider(activeBtn) {
+      if (!filterGlider || !activeBtn) return;
+      filterGlider.style.width = activeBtn.offsetWidth + 'px';
+      filterGlider.style.transform = 'translateX(' + activeBtn.offsetLeft + 'px)';
+    }
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        moveFilterGlider(btn);
         const filter = btn.dataset.filter;
         projectCards.forEach(card => {
           if (filter === 'all' || card.dataset.category === filter) {
@@ -1423,6 +1433,11 @@ to { opacity: 1; transform: translateY(0); }
         });
       });
     });
+
+    window.addEventListener('resize', () => {
+      moveFilterGlider(document.querySelector('.filter-btn.active'));
+    });
+    setTimeout(() => moveFilterGlider(document.querySelector('.filter-btn.active')), 50);
 
     const modal = document.getElementById('projectModal');
     const modalBox = document.getElementById('modalBox');
