@@ -81,16 +81,16 @@
     .hero-wrapper, .prices-wrapper, .portfolio-wrapper, .contacts-wrapper {
       width: 100%;
       max-width: 1120px;
-      background-color: var(--bg-surface);
-      border-radius: var(--radius-xl);
-      padding: 44px 48px 52px;
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-soft);
+      background-color: transparent;
+      border-radius: 0;
+      padding: 12px 0 24px;
+      border: none;
+      box-shadow: none;
       scroll-margin-top: 96px;
       transition: var(--transition);
     }
-    .prices-wrapper { padding-bottom: 48px; }
-    .contacts-wrapper { padding-bottom: 36px; }
+    .prices-wrapper { padding-bottom: 24px; }
+    .contacts-wrapper { padding-bottom: 16px; }
 
     .header { display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; z-index: 20; }
     .header-left { display: flex; align-items: center; gap: 44px; }
@@ -381,7 +381,7 @@ to { opacity: 1; transform: translateY(0); }
       .logo { font-size: 18px; }
       .header-right { gap: 10px; }
       .cart-btn { padding: 8px 14px; font-size: 13px; }
-      .hero-wrapper, .prices-wrapper, .portfolio-wrapper, .contacts-wrapper { padding: 24px 18px 28px; border-radius: 22px; }
+      .hero-wrapper, .prices-wrapper, .portfolio-wrapper, .contacts-wrapper { padding: 8px 0 18px; border-radius: 0; }
       .header-left { gap: 16px; }
       .nav { display: none; }
       .hero-grid, .tariffs-grid, .portfolio-grid, .contacts-grid, .order-row-2col, .ld-auto-hero, .ld-remont-hero, .ld-auto-grid, .ld-remont-steps { grid-template-columns: 1fr; gap: 18px; }
