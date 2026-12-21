@@ -230,7 +230,7 @@
 .option-item input:checked + .option-label-group .custom-check { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #ffffff; }
 .option-price { font-size: 13px; font-weight: 700; color: var(--accent-blue); white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
     .desc-details { display: none; }
-    .is-desc-open > .desc-details,
+    .is-desc-open  .desc-details,
     .prices-wrapper.all-desc-open .desc-details { display: inline; }
     .desc-toggle-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border-subtle); background-color: var(--bg-surface); color: var(--text-muted); font-size: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-top: 1px; transition: var(--transition); }
     .desc-toggle-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
@@ -1625,7 +1625,9 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
     });
     // Сворачивание описаний в тарифах (Этап 2.2)
     document.querySelectorAll('.included-item, .base-toggle-row, .option-item').forEach(row => {
-      const textSpan = row.querySelector('.included-item > span:last-child, .base-toggle-text, .option-label-group > span:last-child');
+      const textSpan = row.classList.contains('included-item')
+        ? row.querySelector('span:last-child')
+        : row.querySelector('.base-toggle-text, .option-label-group > span:last-child');
       if (!textSpan || !textSpan.innerHTML.includes('—')) return;
       const idx = textSpan.innerHTML.indexOf('—');
       const titlePart = textSpan.innerHTML.slice(0, idx);
