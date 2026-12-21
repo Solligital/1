@@ -438,6 +438,7 @@ to { opacity: 1; transform: translateY(0); }
         <div class="cart-wrapper" id="cartWrapper">
           <button class="cart-btn" id="cartBtn" type="button">
             <span>корзина</span>
+            <span id="headerCartTotal" style="font-weight: 700; color: var(--accent-blue); display: none;"></span>
             <span class="cart-badge" id="cartCount">0</span>
           </button>
           <div class="cart-dropdown" id="cartDropdown">
@@ -507,11 +508,6 @@ to { opacity: 1; transform: translateY(0); }
       <div class="section-title-group">
         <div class="section-tag">Калькулятор стоимости</div>
         <h2 class="section-title">Выберите формат сайта</h2>
-      </div>
-
-      <div class="total-summary-box">
-        <span class="total-summary-label">В корзине:</span>
-        <span class="total-summary-value" id="globalTotal">0 ₽</span>
       </div>
     </div>
 
@@ -1220,6 +1216,8 @@ to { opacity: 1; transform: translateY(0); }
 
     const cards = document.querySelectorAll('.tariff-card');
     const globalTotalEl = document.getElementById('globalTotal');
+    const headerCartTotalEl = document.getElementById('headerCartTotal');
+    let currentGrandTotalText = '0 ₽';
 
     function formatPrice(num, isFrom = false) {
       return (isFrom ? 'от ' : '') + num.toLocaleString('ru-RU') + ' р';
@@ -1298,7 +1296,17 @@ to { opacity: 1; transform: translateY(0); }
         }
       });
 
-      globalTotalEl.textContent = formatPriceRub(grandTotal, hasFromPrice);
+      currentGrandTotalText = formatPriceRub(grandTotal, hasFromPrice);
+      if (globalTotalEl) globalTotalEl.textContent = currentGrandTotalText;
+      if (headerCartTotalEl) {
+        if (grandTotal > 0) {
+          headerCartTotalEl.textContent = currentGrandTotalText;
+          headerCartTotalEl.style.display = 'inline';
+        } else {
+          headerCartTotalEl.style.display = 'none';
+        }
+      }
+
       cartCountEl.textContent = totalItemsCount;
 
       if (totalItemsCount === 0) {
@@ -1518,7 +1526,7 @@ to { opacity: 1; transform: translateY(0); }
         });
         html += '</div>';
         orderCartContainer.innerHTML = html;
-        orderSummaryTotal.textContent = globalTotalEl.textContent;
+        orderSummaryTotal.textContent = currentGrandTotalText;
         orderTotalRow.classList.add('visible');
       } else {
         orderCartContainer.innerHTML = '<p class="order-empty-note">В корзине пока ничего нет. Выберите тариф в разделе «Цены» или опишите задачу в комментарии.</p>';
