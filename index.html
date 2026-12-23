@@ -419,6 +419,433 @@ to { opacity: 1; transform: translateY(0); }
       .filter-btn { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 4px; font-size: 11.5px; line-height: 1.15; white-space: nowrap; text-align: center; }
       .ld-auto-menu, .ld-remont-menu { display: none; }
     }
+    /* === БЛОК ПОРТФОЛИО SOLLIGITAL === */
+.portfolio-section {
+  padding: 80px 0;
+}
+
+.portfolio-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.p-filter-btn {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #a1a8b8;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.p-filter-btn:hover,
+.p-filter-btn.active {
+  background: #ffffff;
+  color: #0f1115;
+  border-color: #ffffff;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  background: #161922;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.project-cover {
+  position: relative;
+  height: 240px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.cover-brick {
+  background: radial-gradient(circle at 85% 20%, rgba(234, 88, 12, 0.38), transparent 55%),
+              linear-gradient(135deg, #1c1411 0%, #2b1d17 55%, #141110 100%);
+  border-bottom: 1px solid rgba(234, 88, 12, 0.25);
+}
+
+.cover-stroy {
+  background: radial-gradient(circle at 85% 20%, rgba(197, 160, 89, 0.35), transparent 55%),
+              linear-gradient(135deg, #132a1e 0%, #1b3b2b 55%, #0f2118 100%);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.28);
+}
+
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.project-type-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.project-sub-meta {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 500;
+}
+
+.cover-brand-box {
+  z-index: 2;
+  margin-top: auto;
+}
+
+.cover-brand-kicker {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 4px;
+}
+
+.cover-brand-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.cover-brand-desc {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 6px;
+}
+
+.project-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.project-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.project-desc {
+  font-size: 14.5px;
+  color: #9ca3af;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.project-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.spec-tag {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #d1d5db;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-footer {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-result {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #34d399;
+}
+
+.project-open-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #ffffff;
+  color: #0f1115;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.project-open-btn:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+/* === МОДАЛЬНОЕ ОКНО ДЕМО-ПРОСМОТРА === */
+.demo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: none;
+  overflow-y: auto;
+  padding: 24px 16px 48px;
+}
+
+.demo-modal-overlay.open {
+  display: block;
+}
+
+.demo-modal-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  background: #13161f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 28px;
+  color: #ffffff;
+  position: relative;
+}
+
+.demo-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.demo-modal-title {
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.demo-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.demo-disclaimer {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #fde68a;
+}
+
+.demo-disclaimer strong {
+  color: #ffffff;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.device-switcher {
+  display: none;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.device-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.device-btn.active {
+  background: #ffffff;
+  color: #0f1115;
+  border-color: #ffffff;
+}
+
+.preview-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+
+.device-frame {
+  background: #0b0d12;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.frame-bar {
+  height: 36px;
+  background: #1b1f2b;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #9ca3af;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.frame-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.frame-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.mobile-frame {
+  border-radius: 26px;
+  border: 3px solid #2a3040;
+}
+
+.desktop-frame img,
+.mobile-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.try-site-banner {
+  background: linear-gradient(135deg, #1d2333 0%, #151924 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.try-site-text h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.try-site-text p {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.try-site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 12px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.try-site-link:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 980px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  .device-switcher {
+    display: flex;
+  }
+  .preview-stage {
+    grid-template-columns: 1fr;
+  }
+  .preview-stage.show-desktop .mobile-frame {
+    display: none;
+  }
+  .preview-stage.show-mobile .desktop-frame {
+    display: none;
+  }
+  .preview-stage.show-mobile .mobile-frame {
+    max-width: 375px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .demo-modal-container {
+    padding: 18px 14px;
+  }
+}
+.mobile-screens-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.mobile-screens-stack img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
   </style>
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -873,194 +1300,238 @@ to { opacity: 1; transform: translateY(0); }
       </div>
     </div>
   </section>
-  <!-- 3-Й БЛОК: ПОРТФОЛИО -->
-  <section class="portfolio-wrapper" id="portfolio">
-    <div class="section-head">
-      <div class="section-title-group">
-        <div class="section-tag">Наши работы</div>
-        <h2 class="section-title">Примеры готовых проектов</h2>
-      </div>
+<!-- === ОБНОВЛЕННЫЙ БЛОК ПОРТФОЛИО SOLLIGITAL === -->
+<section class="portfolio-section" id="portfolio">
+  <div class="container">
+    <div style="margin-bottom: 12px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #60a5fa;">
+      Наши работы
+    </div>
+    <h2 style="font-size: 36px; font-weight: 800; color: #ffffff; margin-bottom: 24px;">
+      Примеры готовых проектов
+    </h2>
 
-      <div class="head-controls">
-        <div class="filter-group">
-          <span class="filter-glider" id="filterGlider"></span>
-          <button class="filter-btn active" type="button" data-filter="all">все работы</button>
-          <button class="filter-btn" type="button" data-filter="landing">лендинги</button>
-          <button class="filter-btn" type="button" data-filter="medium">средние сайты</button>
-        </div>
-      </div>
+    <!-- Фильтры по типу сайта -->
+    <div class="portfolio-filters" id="portfolioFilters">
+      <button type="button" class="p-filter-btn active" data-filter="all">все работы</button>
+      <button type="button" class="p-filter-btn" data-filter="landing">лендинги</button>
+      <button type="button" class="p-filter-btn" data-filter="medium">средние сайты</button>
     </div>
 
-    <div class="portfolio-grid">
-      <article class="project-card"
-        data-category="landing"
-        data-design="landing-auto"
-        data-url="autoshine-detailing.ru"
-        data-type="лендинг"
-        data-title="Студия детейлинга AutoShine"
-        data-desc="Одностраничный сайт с калькулятором услуг и быстрой записью через мессенджер."
-        data-features=""
-        data-price="12 000 ₽">
-        <div>
-          <div class="project-preview preview-blue">
-            <div class="preview-top-bar">
-              <div class="window-dots"><span></span><span></span><span></span></div>
-              <span class="project-type-badge">лендинг</span>
-            </div>
-            <div class="mockup-card">
-              <div class="mockup-title">Детейлинг и защита кузова</div>
-              <div class="mockup-sub">Расчет цены за 30 сек • Запись онлайн</div>
-            </div>
+    <!-- Сетка из 2 новых проектов -->
+    <div class="portfolio-grid" id="portfolioGrid">
+      
+      <!-- ПРОЕКТ 1: BRICK & BROTH -->
+      <article class="project-card" data-category="landing">
+        <div class="project-cover cover-brick">
+          <div class="cover-top-row">
+            <span class="project-type-badge">лендинг</span>
+            <span class="project-sub-meta">Ресторан и доставка • Меню</span>
           </div>
-
-          <div class="project-body" style="margin-top: 16px;">
-            <h3 class="project-title">Студия детейлинга AutoShine</h3>
-            <p class="project-desc">Одностраничный сайт с калькулятором услуг и быстрой записью через мессенджер.</p>
-            <div class="project-tags">
-              <span class="tech-tag">уникальный дизайн</span>
-              <span class="tech-tag">заявки в Telegram</span>
-              <span class="tech-tag">Яндекс.Метрика</span>
-            </div>
+          <div class="cover-brand-box">
+            <div class="cover-brand-kicker">Urban Kitchen &amp; Open Fire</div>
+            <div class="cover-brand-title">BRICK &amp; BROTH</div>
+            <div class="cover-brand-desc">Ресторан на открытом огне с онлайн-корзиной заказа</div>
           </div>
         </div>
 
-        <div class="project-footer">
-          <span class="result-badge">+42 заявки в 1-й месяц</span>
-          <button class="btn-details" type="button">смотреть дизайн</button>
+        <div class="project-body">
+          <div>
+            <h3 class="project-title">Ресторан «BRICK &amp; BROTH»</h3>
+            <p class="project-desc">
+              Атмосферный лендинг городского гриль-бара с интерактивным меню по категориям, мгновенным добавлением блюд в корзину, расчетом суммы доставки и картой проезда.
+            </p>
+            <div class="project-specs">
+              <span class="spec-tag">уникальный дизайн</span>
+              <span class="spec-tag">интерактивное меню и корзина</span>
+              <span class="spec-tag">наполнение контентом (16 блюд)</span>
+              <span class="spec-tag">адаптив ПК + мобильный</span>
+              <span class="spec-tag">Яндекс.Метрика</span>
+              <span class="spec-tag">базовое SEO</span>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <span class="project-result">Запуск за 5 дней</span>
+            <button type="button" class="project-open-btn" data-project="brick">Подробнее</button>
+          </div>
         </div>
       </article>
 
-      <article class="project-card"
-        data-category="medium"
-        data-type="средний сайт"
-        data-title="Мебельная фабрика LoftWood"
-        data-desc="Создали многостраничный сайт на 8 страниц с каталогом выполненных работ, страницами категорий мебели, формой вызова замерщика и интеграцией с CRM."
-        data-features="8 адаптивных страниц с каталогом|Интеграция всех форм заявок с CRM|Базовая SEO-оптимизация разделов|Наполнение каталога и галереи работ"
-        data-price="21 000 ₽">
-        <div>
-          <div class="project-preview preview-green">
-            <div class="preview-top-bar">
-              <div class="window-dots"><span></span><span></span><span></span></div>
-              <span class="project-type-badge">средний сайт</span>
-            </div>
-            <div class="mockup-card">
-              <div class="mockup-title">Мебель из массива на заказ</div>
-              <div class="mockup-sub">8 разделов • Каталог • Вызов замерщика</div>
-            </div>
+      <!-- ПРОЕКТ 2: СтройУют -->
+      <article class="project-card" data-category="medium">
+        <div class="project-cover cover-stroy">
+          <div class="cover-top-row">
+            <span class="project-type-badge">средний сайт</span>
+            <span class="project-sub-meta">Каталог • 3 салона • Фильтры</span>
           </div>
-
-          <div class="project-body" style="margin-top: 16px;">
-            <h3 class="project-title">Мебельная фабрика LoftWood</h3>
-            <p class="project-desc">Сайт на 8 страниц с каталогом проектов, калькулятором замера и передачей лидов в CRM.</p>
-            <div class="project-tags">
-              <span class="tech-tag">8 страниц</span>
-              <span class="tech-tag">интеграция CRM</span>
-              <span class="tech-tag">базовое SEO</span>
-            </div>
+          <div class="cover-brand-box">
+            <div class="cover-brand-kicker">Сеть мебельных салонов</div>
+            <div class="cover-brand-title">СтройУют</div>
+            <div class="cover-brand-desc">Каталог мебели на 22 модели с живым фильтром и выбором цвета</div>
           </div>
         </div>
 
-        <div class="project-footer">
-          <span class="result-badge">конверсия 6.8%</span>
-          <button class="btn-details" type="button">подробнее</button>
+        <div class="project-body">
+          <div>
+            <h3 class="project-title">Мебельная сеть «СтройУют»</h3>
+            <p class="project-desc">
+              Многораздельный сайт-каталог с умной фильтрацией по цене, цвету, наличию в 3 салонах, сменой оттенков прямо в карточке товара, корзиной и интерактивной картой филиалов.
+            </p>
+            <div class="project-specs">
+              <span class="spec-tag">уникальный дизайн</span>
+              <span class="spec-tag">умный каталог и фильтры</span>
+              <span class="spec-tag">наполнение (22 карточки)</span>
+              <span class="spec-tag">формы заявок и корзина</span>
+              <span class="spec-tag">Яндекс.Метрика</span>
+              <span class="spec-tag">адаптив + базовое SEO</span>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <span class="project-result">3 раздела + 22 модели</span>
+            <button type="button" class="project-open-btn" data-project="stroy">Подробнее</button>
+          </div>
         </div>
       </article>
 
-      <article class="project-card"
-        data-category="landing"
-        data-design="landing-remont"
-        data-url="masterdom-remont.ru"
-        data-type="лендинг"
-        data-title="Ремонт квартир «МастерДом»"
-        data-desc="Продающий лендинг с галереей выполненных объектов и формой экспресс-расчета сметы."
-        data-features=""
-        data-price="14 000 ₽">
-        <div>
-          <div class="project-preview preview-amber">
-            <div class="preview-top-bar">
-              <div class="window-dots"><span></span><span></span><span></span></div>
-              <span class="project-type-badge">лендинг</span>
-            </div>
-            <div class="mockup-card">
-              <div class="mockup-title">Ремонт квартир под ключ</div>
-              <div class="mockup-sub">Точная смета за 1 минуту • Гарантия</div>
-            </div>
-          </div>
-
-          <div class="project-body" style="margin-top: 16px;">
-            <h3 class="project-title">Ремонт квартир «МастерДом»</h3>
-            <p class="project-desc">Продающий лендинг с галереей выполненных объектов и формой экспресс-расчета сметы.</p>
-            <div class="project-tags">
-              <span class="tech-tag">написание текстов</span>
-              <span class="tech-tag">домен + SSL</span>
-              <span class="tech-tag">адаптив</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-footer">
-          <span class="result-badge">окупился за 1 заказ</span>
-          <button class="btn-details" type="button">смотреть дизайн</button>
-        </div>
-      </article>
-
-      <article class="project-card"
-        data-category="medium"
-        data-type="средний сайт"
-        data-title="Стоматология «ДентаПлюс»"
-        data-desc="Разработали сайт клиники на 11 страниц с отдельными страницами услуг, карточками врачей, прайс-листом, дублированием заявок в Google Таблицы и базовым SEO."
-        data-features="11 страниц (услуги, врачи, цены, контакты)|Дублирование заявок в Google Таблицы|Базовое SEO и Яндекс.Метрика|Загрузка прайса и фото специалистов"
-        data-price="19 500 ₽">
-        <div>
-          <div class="project-preview preview-purple">
-            <div class="preview-top-bar">
-              <div class="window-dots"><span></span><span></span><span></span></div>
-              <span class="project-type-badge">средний сайт</span>
-            </div>
-            <div class="mockup-card">
-              <div class="mockup-title">Центр современной стоматологии</div>
-              <div class="mockup-sub">11 страниц • Прайс • Запись к врачу</div>
-            </div>
-          </div>
-
-          <div class="project-body" style="margin-top: 16px;">
-            <h3 class="project-title">Стоматология «ДентаПлюс»</h3>
-            <p class="project-desc">Сайт клиники на 11 страниц с расписанием специалистов, прайсом и формой записи на прием.</p>
-            <div class="project-tags">
-              <span class="tech-tag">11 страниц</span>
-              <span class="tech-tag">Google Таблицы</span>
-              <span class="tech-tag">SEO + Метрика</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-footer">
-          <span class="result-badge">+65 записей за месяц</span>
-          <button class="btn-details" type="button">подробнее</button>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Модальное окно портфолио -->
-  <div class="modal-overlay" id="projectModal">
-    <div class="modal-box" id="modalBox">
-      <div class="modal-top">
-        <div class="modal-top-left">
-          <span class="project-type-badge" id="modalType">лендинг</span>
-          <span class="modal-url-pill" id="modalUrl" style="display: none;">site.ru</span>
-        </div>
-        <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">✕</button>
-      </div>
-
-      <div id="modalBodyContent"></div>
-
-      <div class="modal-actions">
-        <span class="modal-price" id="modalPrice">Стоимость: 10 000 ₽</span>
-        <button class="btn-details" id="modalOrderBtn" type="button">хочу такой же</button>
-      </div>
     </div>
   </div>
+</section>
+
+<!-- === МОДАЛЬНОЕ ОКНО ДЕМО-ПРОСМОТРА (ФОТО) === -->
+<div class="demo-modal-overlay" id="demoModalOverlay">
+  <div class="demo-modal-container">
+    <div class="demo-modal-head">
+      <div>
+        <span class="project-type-badge" id="demoModalBadge">лендинг</span>
+        <h3 class="demo-modal-title" id="demoModalTitle">Название проекта</h3>
+      </div>
+      <button type="button" class="demo-close-btn" id="demoCloseBtn" aria-label="Закрыть">&times;</button>
+    </div>
+
+    <!-- Уведомление о демоверсии -->
+    <div class="demo-disclaimer">
+      <strong>Демонстрационная версия проекта</strong>
+      <span id="demoDisclaimerText"></span>
+    </div>
+
+    <!-- Переключатель на маленьких экранах -->
+    <div class="device-switcher">
+      <button type="button" class="device-btn active" data-mode="desktop">ПК версия</button>
+      <button type="button" class="device-btn" data-mode="mobile">Телефонная версия</button>
+    </div>
+
+    <!-- Окна предпросмотра с фото: слева ПК, справа Телефон -->
+    <div class="preview-stage show-desktop" id="previewStage">
+      <div class="device-frame desktop-frame">
+        <div class="frame-bar">
+          <div class="frame-dots"><span></span><span></span><span></span></div>
+          <span>ПК версия</span>
+        </div>
+        <img id="desktopImg" src="" alt="ПК версия сайта">
+      </div>
+
+      <div class="device-frame mobile-frame">
+        <div class="frame-bar">
+          <div class="frame-dots"><span></span><span></span><span></span></div>
+          <span>Телефонная версия</span>
+        </div>
+        <div id="mobileImgStack" class="mobile-screens-stack"></div>
+      </div>
+
+    <!-- Нижняя плашка «Можно попробовать сайт» -->
+    <div class="try-site-banner">
+      <div class="try-site-text">
+        <h4>Можно попробовать сайт вживую</h4>
+        <p>Нажмите на кнопку справа, чтобы открыть рабочий макет в новой вкладке и покликать кнопки и фильтры.</p>
+      </div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="try-site-link" id="trySiteLink">
+        Открыть сайт &rarr;
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const projectsData = {
+    brick: {
+      badge: 'лендинг',
+      title: 'Ресторан «BRICK & BROTH» — Urban Kitchen & Grill',
+      url: 'https://github.io',
+      desktopImg: 'img/brick-pc.png',
+      mobileImg: 'img/brick-mob.png',
+      disclaimer: 'Перед вами демонстрационный макет сайта ресторана «BRICK & BROTH», разработанный в студии SOLLIGITAL. Это ознакомительный прототип для портфолио: некоторые функции (реальная отправка заказов на кухню, онлайн-оплата и интеграция с CRM) отключены.'
+    },
+    stroy: {
+      badge: 'средний сайт',
+      title: 'Мебельная сеть «СтройУют» — Каталог от 3 салонов',
+      url: 'https://github.io',
+      desktopImg: 'img/stroy-pc.png',
+      mobileImg: 'img/stroy-mob.png',
+      disclaimer: 'Перед вами демонстрационная версия каталога мебельной сети «СтройУют», созданного в студии SOLLIGITAL. Проект представлен для ознакомления с дизайном и логикой работы — реальная отправка форм обратного звонка и оформление заказов отключены.'
+    }
+  };
+
+  const overlay = document.getElementById('demoModalOverlay');
+  const closeBtn = document.getElementById('demoCloseBtn');
+  const desktopImg = document.getElementById('desktopImg');
+  const mobileImg = document.getElementById('mobileImg');
+  const previewStage = document.getElementById('previewStage');
+
+  document.querySelectorAll('.project-open-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-project');
+      const data = projectsData[key];
+      if (!data) return;
+
+      document.getElementById('demoModalBadge').textContent = data.badge;
+      document.getElementById('demoModalTitle').textContent = data.title;
+      document.getElementById('demoDisclaimerText').textContent = data.disclaimer;
+      document.getElementById('trySiteLink').href = data.url;
+
+      desktopImg.src = data.desktopImg;
+      mobileImg.src = data.mobileImg;
+
+      overlay.classList.add('open');
+      overlay.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal();
+  });
+
+  document.querySelectorAll('.device-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.getAttribute('data-mode');
+      previewStage.classList.toggle('show-desktop', mode === 'desktop');
+      previewStage.classList.toggle('show-mobile', mode === 'mobile');
+    });
+  });
+
+  document.querySelectorAll('.p-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.p-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cat = card.getAttribute('data-category');
+        card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
+      });
+    });
+  });
+})();
+</script>
 
   <!-- 4-Й БЛОК: КОНТАКТЫ И ЗАЯВКА -->
   <section class="contacts-wrapper" id="contacts">
@@ -1701,65 +2172,101 @@ const url = 'https://' + 'api.' + 'web3forms' + '.com' + '/submit';
     <button type="button" class="btn-primary cookie-banner-btn" onclick="this.parentElement.style.display='none'; localStorage.setItem('cookieAccepted', '1');">Понятно</button>
   </div>
 
-  <script>
-    if (localStorage.getItem('cookieAccepted') === '1') {
-      document.getElementById('cookieBanner').style.display = 'none';
+<script>
+(function () {
+  const projectsData = {
+    brick: {
+      badge: 'лендинг',
+      title: 'Ресторан «BRICK & BROTH» — Urban Kitchen & Grill',
+      url: 'https://github.io',
+      desktopImg: 'img/brick-pc.png',
+      mobileImgs: [
+        'img/brick-mob-1.png',
+        'img/brick-mob-2.png',
+        'img/brick-mob-3.png'
+      ],
+      disclaimer: 'Перед вами демонстрационный макет сайта ресторана «BRICK & BROTH», разработанный в студии SOLLIGITAL. Это ознакомительный прототип для портфолио: некоторые функции (реальная отправка заказов на кухню, онлайн-оплата и интеграция с CRM) отключены.'
+    },
+    stroy: {
+      badge: 'средний сайт',
+      title: 'Мебельная сеть «СтройУют» — Каталог от 3 салонов',
+      url: 'https://github.io',
+      desktopImg: 'img/stroy-pc.png',
+      mobileImgs: [
+        'img/stroy-mob-1.png',
+        'img/stroy-mob-2.png',
+        'img/stroy-mob-3.png'
+      ],
+      disclaimer: 'Перед вами демонстрационная версия каталога мебельной сети «СтройУют», созданного в студии SOLLIGITAL. Проект представлен для ознакомления с дизайном и логикой работы — реальная отправка форм обратного звонка и оформление заказов отключены.'
     }
-          const navLinks = document.querySelectorAll('#mainNav a');
-    const navIndicator = document.getElementById('navIndicator');
-    const navSections = ['prices', 'portfolio', 'contacts'].map(id => document.getElementById(id)).filter(Boolean);
-    let navClickLock = null;
+  };
 
-    function moveNavIndicator(activeLink) {
-      if (!navIndicator || !activeLink) {
-        if (navIndicator) navIndicator.style.opacity = '0';
-        return;
-      }
-      navIndicator.style.width = activeLink.offsetWidth + 'px';
-      navIndicator.style.transform = 'translateX(' + activeLink.offsetLeft + 'px)';
-      navIndicator.style.opacity = '1';
-    }
+  const overlay = document.getElementById('demoModalOverlay');
+  const closeBtn = document.getElementById('demoCloseBtn');
+  const desktopImg = document.getElementById('desktopImg');
+  const mobileImgStack = document.getElementById('mobileImgStack');
+  const previewStage = document.getElementById('previewStage');
 
-    function setActiveNavById(targetId) {
-      let activeEl = null;
-      navLinks.forEach(link => {
-        const isMatch = link.getAttribute('href') === '#' + targetId;
-        link.classList.toggle('active', isMatch);
-        if (isMatch) activeEl = link;
+  document.querySelectorAll('.project-open-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-project');
+      const data = projectsData[key];
+      if (!data) return;
+
+      document.getElementById('demoModalBadge').textContent = data.badge;
+      document.getElementById('demoModalTitle').textContent = data.title;
+      document.getElementById('demoDisclaimerText').textContent = data.disclaimer;
+      document.getElementById('trySiteLink').href = data.url;
+
+      desktopImg.src = data.desktopImg;
+
+      // Собираем все мобильные скриншоты подряд в единую ленту
+      mobileImgStack.innerHTML = '';
+      data.mobileImgs.forEach((src, index) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = data.title + ' — экран ' + (index + 1);
+        mobileImgStack.appendChild(img);
       });
-      moveNavIndicator(activeEl);
-    }
 
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        const targetId = link.getAttribute('href').slice(1);
-        setActiveNavById(targetId);
-        clearTimeout(navClickLock);
-        navClickLock = setTimeout(() => { navClickLock = null; }, 850);
+      overlay.classList.add('open');
+      overlay.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal();
+  });
+
+  document.querySelectorAll('.device-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.getAttribute('data-mode');
+      previewStage.classList.toggle('show-desktop', mode === 'desktop');
+      previewStage.classList.toggle('show-mobile', mode === 'mobile');
+    });
+  });
+
+  document.querySelectorAll('.p-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.p-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cat = card.getAttribute('data-category');
+        card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
       });
     });
-
-    function updateActiveNav() {
-      if (navClickLock) return;
-      const scrollPos = window.scrollY + 220;
-      let currentId = '';
-
-      navSections.forEach(sec => {
-        if (scrollPos >= sec.offsetTop) {
-          currentId = sec.id;
-        }
-      });
-
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
-        currentId = 'contacts';
-      }
-
-      setActiveNavById(currentId);
-    }
-
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    window.addEventListener('resize', updateActiveNav);
-    updateActiveNav();
-  </script>
+  });
+})();
+</script>
 </body>
 </html>
