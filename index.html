@@ -1757,12 +1757,15 @@ to { opacity: 1; transform: translateY(0); }
       });
     });
 
-       // === Синяя полоска навигации в шапке ===
+    // === Синяя полоска навигации в шапке ===
     const navLinks = document.querySelectorAll('#mainNav a');
     const navIndicator = document.getElementById('navIndicator');
     const sections = ['prices', 'portfolio', 'contacts']
       .map(id => document.getElementById(id))
       .filter(Boolean);
+
+    let isNavScrolling = false;
+    let navScrollTimer = null;
 
     function updateNavIndicator(activeLink) {
       if (!navIndicator || !activeLink) return;
@@ -1771,22 +1774,43 @@ to { opacity: 1; transform: translateY(0); }
       navIndicator.style.opacity = '1';
     }
 
+    function setActiveNavById(id) {
+      navLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('active', isMatch);
+        if (isMatch) updateNavIndicator(link);
+      });
+      if (!id && navIndicator) navIndicator.style.opacity = '0';
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('href').replace('#', '');
+        isNavScrolling = true;
+        setActiveNavById(targetId);
+
+        clearTimeout(navScrollTimer);
+        navScrollTimer = setTimeout(() => {
+          isNavScrolling = false;
+        }, 850);
+      });
+    });
+
     function onScrollNav() {
+      if (isNavScrolling) return;
       const scrollPos = window.scrollY + 180;
       let currentId = '';
       sections.forEach(sec => {
         if (scrollPos >= sec.offsetTop) currentId = sec.id;
       });
-      navLinks.forEach(link => {
-        const isMatch = link.getAttribute('href') === '#' + currentId;
-        link.classList.toggle('active', isMatch);
-        if (isMatch) updateNavIndicator(link);
-      });
-      if (!currentId && navIndicator) navIndicator.style.opacity = '0';
+      setActiveNavById(currentId);
     }
 
     window.addEventListener('scroll', onScrollNav, { passive: true });
-    window.addEventListener('resize', onScrollNav);
+    window.addEventListener('resize', () => {
+      const active = document.querySelector('#mainNav a.active');
+      if (active) updateNavIndicator(active);
+    });
     setTimeout(onScrollNav, 80);
 
     // === Ползунок фильтров в портфолио ===
